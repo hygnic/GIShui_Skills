@@ -1,0 +1,59 @@
+{
+  "collection_name": "集思荟(GIS荟)收集数据汇总4",
+  "wechat_keyword": "djb",
+  "wechat_account": "GIS荟",
+  "updated_at": "2026-12-22",
+  "platforms": {
+    "baidu": {
+      "label": "百度网盘主库",
+      "url": "https://pan.baidu.com/s/1frZT7S-oYLmiDm6eccH5mw?pwd=jsan",
+      "pwd": "jsan",
+      "status": "active",
+      "note": "入口失效时在公众号「GIS荟」后台回复 djb。"
+    },
+    "quark": {
+      "label": "夸克数据镜像",
+      "url": "",
+      "pwd": "",
+      "status": "pending"
+    }
+  },
+  "special_channels": [
+    {
+      "match_category_code": "24",
+      "title": "在线地图图源服务（已迁移）",
+      "platform": "baidu",
+      "url": "https://pan.baidu.com/s/1c55CkOB-zK9gMjBt3BwdTA?pwd=xajl",
+      "pwd": "xajl",
+      "remote_path": "20.GIS荟收集在线地图服务",
+      "wechat_keyword": "杂杂项",
+      "status": "active"
+    }
+  ],
+  "direct_item_links": [
+    {
+      "category": "07.水体流域湿地_河湖水系",
+      "item": "25_FAO全球水资源矢量2026",
+      "platform": "baidu",
+      "url": "https://pan.baidu.com/s/1eqTdK3Hwpag7FqNSp5BHyA?pwd=0nzi",
+      "pwd": "0nzi",
+      "note": "FAO AQUAMAPS 2026 轻量水文矢量与水压力专题包 36 份",
+      "status": "active"
+    }
+  ],
+  "unzip_passwords": [
+    {
+      "path": "02.行政区划_点位_国界_村界_POI/13_全国标准图幅接图表_10万接图表与工程模板/全国接图表",
+      "archive_code": "dadizhijia"
+    },
+    {
+      "path": "13.山脉_土壤_矿产_地质_地灾害/01_1比100万全国数字地质图(解压密码ylhk8).zip",
+      "archive_code": "ylhk8"
+    },
+    {
+      "path": "22.OSM大包数据_全国要素与MBTiles/03_OSM分省26年11月数据_改后缀为zip解压_密码gishui.mp4",
+      "note": "保留原件，把副本的 .mp4 后缀改为 .zip 后解压。",
+      "archive_code": "gishui"
+    }
+  ]
+}

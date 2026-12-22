@@ -1,0 +1,1803 @@
+{
+  "title": "GIS数据不太全 · GIS荟云盘目录快照",
+  "source_collection": "集思荟(GIS荟)收集数据汇总4",
+  "scanned_at": "2026-12-23",
+  "category_count": 27,
+  "item_count": 225,
+  "categories": [
+    {
+      "code": "01",
+      "name": "01.DEM",
+      "updated": "2026-11-11",
+      "item_count": 14,
+      "items": [
+        {
+          "name": "01_COP哥白尼全国30mDEM_分省市(推荐)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_COP哥白尼全球30mDEM-lreep去伪影版(推荐)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_COP哥白尼全球30mDEM分块",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "05_FABDEM_全球30m去林冠与建筑纯地面高程",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "06_GEDTM30_中国区域30m数字地形模型",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "07_ALOS_全国分省12.5m高程DEM",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "08_GEBCO_全球海陆水深地形(含2026最新版)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "09_ETOPO2022_全球海陆高程数据(含500米)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "10_FathomDEM_欧亚非高程数据(v1.0)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "11_全国分省DEM_SRTM与ASTER多分辨率(30m-1000m)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "12_SRTM_全国90米高程DEM",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "13_中国250m分辨率高程DEM",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "14_中国南海DEM高程(topo15_400m分辨率).rar",
+          "is_dir": false,
+          "size_bytes": 6660183618,
+          "size_human": "6.2 GiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "15_全球90mDEM标准分幅接图表.zip",
+          "is_dir": false,
+          "size_bytes": 8746752,
+          "size_human": "8.34 MiB",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "name": "02.行政区划_点位_国界_村界_POI",
+      "updated": "2026-11-14",
+      "item_count": 16,
+      "items": [
+        {
+          "name": "01_2026年全国最新行政区划",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "02_2025年9月天地图官网行政区划",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "03_2024年全国行政区划-锐多宝版(推荐)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "04_2023年全国行政区划(锐多宝版)与四川县乡村",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "05_全国行政村级区划代码与点位(2020年)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "06_全国乡镇级行政区划矢量",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-11"
+        },
+        {
+          "name": "07_全国村级行政区划矢量(高精度推荐)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "08_全国村界与村点数据(锐多宝版)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "09_全国市县驻地点位矢量(2021与2026)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-14"
+        },
+        {
+          "name": "10_全国各类POI兴趣点数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "11_标准制图国界_九段线_领海基线_海岸线",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "12_世界各国行政区划_全球城市_GADM4.1_时区",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "13_全国标准图幅接图表_10万接图表与工程模板",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07",
+          "hint": "其中「全国接图表」解压密码：dadizhijia"
+        },
+        {
+          "name": "14_全国禁飞区KML与其他零散区划",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "15_关联专题_道路网_水系流域_制图PPT模板",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "README.md",
+          "is_dir": false,
+          "size_bytes": 6857,
+          "size_human": "6.7 KiB",
+          "updated": "2026-11-07"
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "name": "03.气温降雨_气象气候数据",
+      "updated": "2026-11-08",
+      "item_count": 18,
+      "items": [
+        {
+          "name": "01_1901-2023年全国省市县三级逐月平均气温数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_CRU全球与全国格点气温数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_1961-2012年中国地面气温月值0.5度格点数据集(V2.0)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "04_2000-2023年中国逐月降水量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "05_1960-2020年中国1km分辨率逐月降水数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "06_1901-2020年中国1km分辨率逐月降水量数据集(geodata)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "07_1961-2022年中国逐日降水数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "08_全国高质量降水数据集(笨虫分享)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "09_1961-2013年中国地面降水月值0.5度格点数据集(V2.0)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "10_1961-2015年中国长短历时暴雨雨量特征数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "11_1990-2020年全国降水量数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "12_全国基础降水量数据包",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "13_1942-2022年中国地面气象站逐年观测数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "14_中国气象要素逐日站点观测数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "15_中国地面气候资料日值数据集V3.0(SURF_CLI_CHN_MUL_DAY)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "16_中国七大气候分区矢量边界(Chinese_climate)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "17_中国潜在蒸散量空间分布数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "18_中国天然径流量格点数据集(CNRD)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "name": "04.全球地震矢量数据",
+      "updated": "2026-11-06",
+      "item_count": 2,
+      "items": [
+        {
+          "name": "01_全球历史地震目录矢量(GlobalCatalog).zip",
+          "is_dir": false,
+          "size_bytes": 108872506,
+          "size_human": "104 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_全球地震点位列表矢量(earthquakelist).zip",
+          "is_dir": false,
+          "size_bytes": 921783,
+          "size_human": "900 KiB",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "name": "06.人口数据",
+      "updated": "2026-11-24",
+      "item_count": 9,
+      "items": [
+        {
+          "name": "01_1km分辨率全球人口分布栅格数据landscan-2000-2024年",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-24"
+        },
+        {
+          "name": "02_2020年第七次人口普查100m分辨率人口栅格(PopSE)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-24"
+        },
+        {
+          "name": "03_2020年第七次人口普查公报及主要统计数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-24"
+        },
+        {
+          "name": "04_第七次人口普查地级市空间矢量数据.zip",
+          "is_dir": false,
+          "size_bytes": 29355802,
+          "size_human": "28 MiB",
+          "updated": "2026-11-24"
+        },
+        {
+          "name": "05_第七次人口普查全国区县级矢量与表格数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-24"
+        },
+        {
+          "name": "06_2020年第七次人口普查分乡镇街道资料汇编.pdf",
+          "is_dir": false,
+          "size_bytes": 175200216,
+          "size_human": "167 MiB",
+          "updated": "2026-11-24"
+        },
+        {
+          "name": "07_全球主要城市人口数量点位矢量",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-24"
+        },
+        {
+          "name": "08_1978-2022年中国统计年鉴历年合集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-24"
+        },
+        {
+          "name": "09_WorldPop中国100m人口栅格(2015-2030年)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "name": "07.水体流域湿地_河湖水系",
+      "updated": "2026-12-14",
+      "item_count": 25,
+      "items": [
+        {
+          "name": "01_2026年1月OSM全国水体水系矢量数据(最新)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_2024年OSM全国水体水系矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_2023年全国水体空间分布矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "04_2021年OSM全国水体分布矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "05_中国区域1至5级分级水系矢量图.rar",
+          "is_dir": false,
+          "size_bytes": 13996224,
+          "size_human": "13.3 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "06_中国区域1至3级流域边界矢量图.rar",
+          "is_dir": false,
+          "size_bytes": 352767,
+          "size_human": "344 KiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "07_全国水资源分区边界矢量.zip",
+          "is_dir": false,
+          "size_bytes": 2683307,
+          "size_human": "2.56 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "08_全国湖泊_河流_行政界_路网基础SHP数据汇总",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "09_长江流域边界与水系矢量(shp).rar",
+          "is_dir": false,
+          "size_bytes": 1121680,
+          "size_human": "1.07 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "10_黄河流域水系与边界矢量(malagis版)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-10"
+        },
+        {
+          "name": "11_黄河流域边界矢量(shp).rar",
+          "is_dir": false,
+          "size_bytes": 429959,
+          "size_human": "420 KiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "12_黄河流域线状一级河流矢量.zip",
+          "is_dir": false,
+          "size_bytes": 235212,
+          "size_human": "230 KiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "13_黄河三角洲东营核心研究区矢量边界(UTM50N).zip",
+          "is_dir": false,
+          "size_bytes": 4047,
+          "size_human": "3.95 KiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "14_西北干旱区边界及30个内陆河流域分区矢量(黑河_塔里木_石羊河等).zip",
+          "is_dir": false,
+          "size_bytes": 1069234,
+          "size_human": "1.02 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "15_黑河流域河流分布矢量数据集与文档.rar",
+          "is_dir": false,
+          "size_bytes": 777256,
+          "size_human": "759 KiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "16_疏勒河流域河流分布矢量数据集与文档.rar",
+          "is_dir": false,
+          "size_bytes": 965628,
+          "size_human": "943 KiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "17_东北地区水文地质图数据集.zip",
+          "is_dir": false,
+          "size_bytes": 7566268,
+          "size_human": "7.22 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "18_HydroRIVERS_v10_全球河网水系矢量数据库",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "19_全球主要水文流域边界矢量图(Major_hydrological_basins).zip",
+          "is_dir": false,
+          "size_bytes": 14057745,
+          "size_human": "13.4 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "20_全球30m分辨率河湖基础矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "21_GWL_FCS30_全球30m分辨率湿地空间分布数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "22_ArcGIS与QGIS水体水系制图样式库",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "23_我国河流湖泊数据集(HydroLAKES_polys_v10)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-11"
+        },
+        {
+          "name": "24_五级水系+水系流域",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-12-09"
+        },
+        {
+          "name": "25_FAO全球水资源矢量2026",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "name": "08.历史人文社科_历代疆域_长城_房价",
+      "updated": "2026-11-06",
+      "item_count": 5,
+      "items": [
+        {
+          "name": "01_中国历朝代全盛时期疆域边界矢量(GISdanceX)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "02_中国历史断代政区与城池矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_中国历代长城空间分布shp及朝代标注",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "04_丝绸之路路线与节点矢量(天地图专题shp).zip",
+          "is_dir": false,
+          "size_bytes": 560669,
+          "size_human": "548 KiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "05_全国340个城市历史房价面板数据(2010-2025年7月).xlsx",
+          "is_dir": false,
+          "size_bytes": 1552829,
+          "size_human": "1.48 MiB",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "name": "10.OMap_GeoDB_建筑_土地_路网_高校",
+      "updated": "2026-11-11",
+      "item_count": 9,
+      "items": [
+        {
+          "name": "01_2025年5月全国建筑矢量数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-11"
+        },
+        {
+          "name": "03_oData全国建筑物轮廓大包.7z",
+          "is_dir": false,
+          "size_bytes": 261688600,
+          "size_human": "250 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_oData全国建筑数据说明文档(2025.05).md",
+          "is_dir": false,
+          "size_bytes": 298,
+          "size_human": "298 B",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "05_oData全国道路路网矢量大包.7z",
+          "is_dir": false,
+          "size_bytes": 913074753,
+          "size_human": "871 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "06_oData全国水系与大坝系列矢量大包.7z",
+          "is_dir": false,
+          "size_bytes": 257417911,
+          "size_human": "245 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "07_SinoGDB全国土地系列地理数据库.7z",
+          "is_dir": false,
+          "size_bytes": 380542127,
+          "size_human": "363 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "08_oData全国土地系列数据说明文档(2025.05).md",
+          "is_dir": false,
+          "size_bytes": 298,
+          "size_human": "298 B",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "09_全国高等院校校区边界矢量范围.zip",
+          "is_dir": false,
+          "size_bytes": 9675651,
+          "size_human": "9.23 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "10_数据来源说明(OpenQGIS).txt",
+          "is_dir": false,
+          "size_bytes": 49,
+          "size_human": "49 B",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "name": "11.建筑_建成区_建筑轮廓",
+      "updated": "2026-11-06",
+      "item_count": 13,
+      "items": [
+        {
+          "name": "01.2024年我国多属性建筑矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02.Google_Open_BuildingsV3",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03.CBRA建筑物屋顶数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04.OMap-GeoDB-OSM数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "05.64个城市建筑数据带高度",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "06.CNBH_10m",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "07.全国建成区矢量SUBAD–China",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "08.建筑矢量带高度",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "09.2022年全球8841个城市的鬼城指数及鬼城城市列表",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "10.GBA-GlobalBuildingAtlas",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-05"
+        },
+        {
+          "name": "11.2024全国居住区矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-05"
+        },
+        {
+          "name": "12.来宾市建筑物轮廓-提取自天地图",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "99.其他零散建筑数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "name": "12.土地利用_绿地植被",
+      "updated": "2026-11-14",
+      "item_count": 11,
+      "items": [
+        {
+          "name": "01_中国植被类型空间分布矢量(1比100万)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_武大CLCD_中国30米年度土地利用时序(1985-2025年)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_Esri哨兵2号_中国及全球10米土地利用(2024-2025年)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-14"
+        },
+        {
+          "name": "04_中科院CNLUCC_中国土地利用现状遥感监测(1980s-2020年)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "05_GlobeLand30_中国30米地表覆盖(2000_2010_2020三期)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "06_中科院GLC_FCS30_全球30米精细地表覆盖(2020年中国区)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "07_中国30米逐年最大NDVI植被指数时序(2000-2020年)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "08_Meta_全球1米高分辨率树冠高度模型(CHM)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "09_31个重点城市1米绿地数据(下载指引与链接)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "10_历史与其他零散土地利用数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "README.md",
+          "is_dir": false,
+          "size_bytes": 3736,
+          "size_human": "3.65 KiB",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "name": "13.山脉_土壤_矿产_地质_地灾害",
+      "updated": "2026-12-22",
+      "item_count": 21,
+      "items": [
+        {
+          "name": "01_1比100万全国数字地质图(解压密码ylhk8).zip",
+          "is_dir": false,
+          "size_bytes": 1099070299,
+          "size_human": "1.02 GiB",
+          "updated": "2026-11-06",
+          "hint": "解压密码：ylhk8"
+        },
+        {
+          "name": "02_全国地质图矢量数据(V10)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "03_中国岩性空间分布数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_全国地质灾害shp.rar",
+          "is_dir": false,
+          "size_bytes": 19546404,
+          "size_human": "18.6 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "05_全国矿产地空间分布数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "06_中国1比100万地貌类型空间分布数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "07_中国1比100万地貌图基本图例与色标说明.caj",
+          "is_dir": false,
+          "size_bytes": 20938843,
+          "size_human": "20 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "08_全球山脉范围矢量数据库",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "09_中国主要山脉空间分布矢量",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "10_中国数字山地图数据集(2015).zip",
+          "is_dir": false,
+          "size_bytes": 104979347,
+          "size_human": "100 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "11_全国名山与山峰点位矢量",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "12_全球与中国分省土壤矢量及栅格数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "13_HWSD中国土壤数据库子集(v1.1).rar",
+          "is_dir": false,
+          "size_bytes": 16029986,
+          "size_human": "15.3 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "14_中国1比100万土壤空间分布数据.rar",
+          "is_dir": false,
+          "size_bytes": 8927229,
+          "size_human": "8.51 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "15_中国大陆土壤类型矢量数据(shp).rar",
+          "is_dir": false,
+          "size_bytes": 16255528,
+          "size_human": "15.5 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "16_全国土壤类型分布数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "17_全国土壤厚度空间分布数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "18_中国土壤侵蚀空间分布数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "19_全国地貌数据_WGS1984.zip",
+          "is_dir": false,
+          "size_bytes": 35116273,
+          "size_human": "33.5 MiB",
+          "updated": "2026-11-11"
+        },
+        {
+          "name": "20_部分地区地质图幅.zip",
+          "is_dir": false,
+          "size_bytes": 17664769,
+          "size_human": "16.8 MiB",
+          "updated": "2026-11-11"
+        },
+        {
+          "name": "21_青藏高原及邻区1：150万变质地质图.jpg",
+          "is_dir": false,
+          "size_bytes": 28701103,
+          "size_human": "27.4 MiB",
+          "updated": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "name": "14.保护区_景区_自然保护区与A级景区",
+      "updated": "2026-11-06",
+      "item_count": 6,
+      "items": [
+        {
+          "name": "01_全国自然保护区名录+矢量边界.zip",
+          "is_dir": false,
+          "size_bytes": 6323207,
+          "size_human": "6.03 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_281个国家级自然保护区边界范围与功能区划图",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_1比100万BRGA中国自然保护区矢量.zip",
+          "is_dir": false,
+          "size_bytes": 38061228,
+          "size_human": "36.3 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_全国A级旅游景区点位与汇总数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "05_2023年全国风景名胜区设施统计数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "06_山西省旅游景点点位矢量.rar",
+          "is_dir": false,
+          "size_bytes": 22682,
+          "size_human": "22.2 KiB",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "name": "15.自然地理分区_青藏云贵高原_生态区划",
+      "updated": "2026-11-06",
+      "item_count": 4,
+      "items": [
+        {
+          "name": "01_中国综合自然地理区划与四大生态地理区界线",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_中国自然地理分区矢量数据集.zip",
+          "is_dir": false,
+          "size_bytes": 49067626,
+          "size_human": "46.8 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_青藏高原范围边界与科学数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_云贵高原范围边界矢量化数据(GDB).zip",
+          "is_dir": false,
+          "size_bytes": 1644909,
+          "size_human": "1.57 MiB",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "16",
+      "name": "16.道路_地铁铁路_全国路网与交通",
+      "updated": "2026-11-08",
+      "item_count": 17,
+      "items": [
+        {
+          "name": "01_1900-2025年全国历年路网道路矢量合集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "02_2024年全国分省城市道路矢量数据集(OpenQGIS).rar",
+          "is_dir": false,
+          "size_bytes": 1177829059,
+          "size_human": "1.1 GiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_2023年OSM全国分省分市道路矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_2023年5月全国路网矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "05_2022年中国道路分层级矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "06_2020年全国城市道路矢量数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-08"
+        },
+        {
+          "name": "07_2020年全国综合路网矢量数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "08_2025年2月全国铁路网矢量数据(OpenQGIS)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "09_2020年全国高速铁路线路及站点矢量数据.zip",
+          "is_dir": false,
+          "size_bytes": 10706346,
+          "size_human": "10.2 MiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "10_全国铁路线路组合矢量数据(不含地铁_GPKG).gpkg",
+          "is_dir": false,
+          "size_bytes": 18931712,
+          "size_human": "18.1 MiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "11_2024年全国各城市地铁线路与站点矢量(shp)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "12_全国主要城市地铁线路矢量合集.rar",
+          "is_dir": false,
+          "size_bytes": 2163404,
+          "size_human": "2.06 MiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "13_上海市地铁站点与地铁线路矢量.rar",
+          "is_dir": false,
+          "size_bytes": 134458,
+          "size_human": "131 KiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "14_赣州市公交站点与公交线路矢量.rar",
+          "is_dir": false,
+          "size_bytes": 596756,
+          "size_human": "583 KiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "15_深圳单车轨迹与时序数据(2021年)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "16_深圳市共享单车出行轨迹数据包.rar",
+          "is_dir": false,
+          "size_bytes": 12873675,
+          "size_human": "12.3 MiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "18_郑和下西洋历史航海路线矢量",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-07"
+        }
+      ]
+    },
+    {
+      "code": "17",
+      "name": "17.外星球_月球与火星地理数据",
+      "updated": "2026-11-06",
+      "item_count": 2,
+      "items": [
+        {
+          "name": "01_月球DEM高程与全月影像数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_火星表面特征与地名POI点位矢量.zip",
+          "is_dir": false,
+          "size_bytes": 271586,
+          "size_human": "265 KiB",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "name": "18.城市统计年鉴_1985-2021合集",
+      "updated": "2026-11-08",
+      "item_count": 4,
+      "items": [
+        {
+          "name": "01_中国城市统计年鉴1985-2021年Excel面板合集.zip",
+          "is_dir": false,
+          "size_bytes": 399065089,
+          "size_human": "381 MiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "03_中国城市统计年鉴1985-2018年PDF原版合集.zip",
+          "is_dir": false,
+          "size_bytes": 2282213989,
+          "size_human": "2.13 GiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_中国城市统计年鉴2021年单年包.zip",
+          "is_dir": false,
+          "size_bytes": 1443394,
+          "size_human": "1.38 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "05_中国城市统计年鉴2020年单年包.zip",
+          "is_dir": false,
+          "size_bytes": 326588713,
+          "size_human": "311 MiB",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "name": "19.国家基础地理数据库公开版_1比25万至400万",
+      "updated": "2026-11-06",
+      "item_count": 3,
+      "items": [
+        {
+          "name": "01_国家基础地理信息数据库1比100万全国公开版.zip",
+          "is_dir": false,
+          "size_bytes": 286965667,
+          "size_human": "274 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_国家基础地理信息数据库1比400万全国数据.zip",
+          "is_dir": false,
+          "size_bytes": 8941126,
+          "size_human": "8.53 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_广东省及港澳基础地理信息矢量数据(CGCS2000).zip",
+          "is_dir": false,
+          "size_bytes": 10942425,
+          "size_human": "10.4 MiB",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "20",
+      "name": "20.3Dtiles_三维模型数据",
+      "updated": "2026-11-06",
+      "item_count": 1,
+      "items": [
+        {
+          "name": "01_澳门城市三维建筑模型数据(3Dtiles)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "21",
+      "name": "21.各种文档_教程_规范与白皮书",
+      "updated": "2026-11-06",
+      "item_count": 12,
+      "items": [
+        {
+          "name": "01_ArcGIS_Pro许可配置与操作手册.pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 2.3M",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_ArcGIS_10.8.2安装教程手册.pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 947KB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_Python3编程与GIS数据处理学习资料合集.zip",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 271.4M",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_GIS教程教材配套随书光盘练习数据(第一版).zip",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 123M",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "05_CHZ_1044-2018光学卫星遥感影像质量检验技术规范.pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 7.1M",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "06_自然资源部占用补划基本农田计算方法指南.pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 311KB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "07_中国土种数据库说明文档(基于第二次全国土壤普查).pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 822KB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "08_2022实景三维技术与应用白皮书(泰伯智库).pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 17M",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "09_2022年中国卫星导航与位置服务产业发展白皮书.pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 12.7M",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "10_2021年中国卫星导航与位置服务产业发展白皮书.pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 11.7M",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "11_地图3000年_从神秘符号到谷歌地图(经典科普图书).pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 16.1M",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "12_城市生态学(第3版_经典教材).pdf",
+          "is_dir": false,
+          "size_bytes": null,
+          "size_human": "约 97.3M",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "22",
+      "name": "22.OSM大包数据_全国要素与MBTiles",
+      "updated": "2026-11-24",
+      "item_count": 3,
+      "items": [
+        {
+          "name": "01_OSM中国全要素离线数据包(2023年2月)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_MBTiles离线地图瓦片数据包",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_OSM分省26年11月数据_改后缀为zip解压_密码gishui.mp4",
+          "is_dir": false,
+          "size_bytes": 4223106576,
+          "size_human": "3.93 GiB",
+          "updated": "2026-11-24",
+          "hint": "这是压缩包。先保留原件，再把副本的 .mp4 后缀改成 .zip，用 gishui 解压。"
+        }
+      ]
+    },
+    {
+      "code": "23",
+      "name": "23.海洋_陆地_冰盖_全球海岸线",
+      "updated": "2026-11-06",
+      "item_count": 4,
+      "items": [
+        {
+          "name": "01_全球陆地与海洋矢量(LandAndOcean).zip",
+          "is_dir": false,
+          "size_bytes": 14009068,
+          "size_human": "13.4 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_2023最新全球海岸线矢量(WGS84).zip",
+          "is_dir": false,
+          "size_bytes": 831714516,
+          "size_human": "793 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_全球海洋水深等深线矢量(Bathymetry).zip",
+          "is_dir": false,
+          "size_bytes": 30890197,
+          "size_human": "29.5 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_全球冰川与冰盖范围矢量(glaciated_areas)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "code": "24",
+      "name": "24.在线图源(已迁移，至GIS荟公众号回复杂杂项)",
+      "updated": "2026-11-19",
+      "item_count": 2,
+      "items": [
+        {
+          "name": "在文件夹中：20.GIS荟收集在线地图服务",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-19"
+        },
+        {
+          "name": "已迁移，请GIS荟公众号后台回复 杂杂项",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "code": "26",
+      "name": "26.样式符号_地图符号库与花边样式",
+      "updated": "2026-11-06",
+      "item_count": 2,
+      "items": [
+        {
+          "name": "01_制图常用地图符号库合集.zip",
+          "is_dir": false,
+          "size_bytes": 155155064,
+          "size_human": "148 MiB",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_地图图框与古典花边样式库",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "code": "28",
+      "name": "28.地形图_图集_水文地质_南海_香港",
+      "updated": "2026-12-01",
+      "item_count": 5,
+      "items": [
+        {
+          "name": "01_中国地图资源大全(高清图集汇编)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "02_中国分省水文地质图集(高清扫描版)",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_南海及邻域地形地貌图集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "04_香港高精度地形图数据集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-09"
+        },
+        {
+          "name": "05_2026年30天地图挑战全收集",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "code": "29",
+      "name": "29.各种综合_灯光_PM2.5_避难场所",
+      "updated": "2026-11-07",
+      "item_count": 4,
+      "items": [
+        {
+          "name": "01_全球与中国历年夜间灯光遥感栅格数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-19"
+        },
+        {
+          "name": "02_中国PM2.5细颗粒物浓度空间分布栅格数据",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-06"
+        },
+        {
+          "name": "03_全国应急避难场所点位矢量数据.rar",
+          "is_dir": false,
+          "size_bytes": 395350,
+          "size_human": "386 KiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "04_两步移动搜索法(2SFCA)可达性分析练习数据.zip",
+          "is_dir": false,
+          "size_bytes": 518646,
+          "size_human": "506 KiB",
+          "updated": "2026-11-07"
+        }
+      ]
+    },
+    {
+      "code": "30",
+      "name": "30.外国_全球_世界城市_美_新_蒙_中亚",
+      "updated": "2026-11-17",
+      "item_count": 7,
+      "items": [
+        {
+          "name": "01_世界主要城市空间矢量数据.7z",
+          "is_dir": false,
+          "size_bytes": 1035695,
+          "size_human": "1011 KiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "02_美国市级(City)行政边界矢量数据.zip",
+          "is_dir": false,
+          "size_bytes": 33752105,
+          "size_human": "32.2 MiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "03_中亚五国基础地理矢量数据.7z",
+          "is_dir": false,
+          "size_bytes": 408851,
+          "size_human": "399 KiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "04_蒙古国村级行政区划面矢量数据.zip",
+          "is_dir": false,
+          "size_bytes": 12718432,
+          "size_human": "12.1 MiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "05_新加坡全境POI兴趣点矢量数据(英文版).zip",
+          "is_dir": false,
+          "size_bytes": 174217,
+          "size_human": "170 KiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "06_新加坡全境POI兴趣点矢量数据(中文整理版).rar",
+          "is_dir": false,
+          "size_bytes": 1573269,
+          "size_human": "1.5 MiB",
+          "updated": "2026-11-07"
+        },
+        {
+          "name": "2025全球哨兵2无云RGB影像_86K_4326",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "code": "31",
+      "name": "31.遥感影像_卫星与航拍影像",
+      "updated": "2026-12-09",
+      "item_count": 6,
+      "items": [
+        {
+          "name": "01_Bing全球航拍影像_2026_160K",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-12-09"
+        },
+        {
+          "name": "02_Sentinel2全球无云影像_2025_86K",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-12-09"
+        },
+        {
+          "name": "03_Esri全球影像_86K",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-12-09"
+        },
+        {
+          "name": "04_Sentinel2全球无云影像_2020_EOX调色",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-12-09"
+        },
+        {
+          "name": "05_Esri中国及周边影像_2025_90m_GPKG",
+          "is_dir": true,
+          "size_bytes": 0,
+          "size_human": "目录",
+          "updated": "2026-12-09"
+        },
+        {
+          "name": "README.md",
+          "is_dir": false,
+          "size_bytes": 1099,
+          "size_human": "1.07 KiB",
+          "updated": "2026-12-09"
+        }
+      ]
+    }
+  ]
+}
