@@ -6,7 +6,7 @@
 
 | Skill | 用途 | 安装包 | 使用说明 |
 | --- | --- | --- | --- |
-| [GIS数据不太全](gis-data-navigator/) | 查找高程、人口、行政区划、建筑、遥感影像等资料 | [下载 v1.2.1 ZIP](https://github.com/hygnic/GIShui_Skills/releases/download/gis-data-navigator-v1.2.1/gis-data-navigator-v1.2.1.zip) | [新手指南](gis-data-navigator/README.md) · [版本记录](https://github.com/hygnic/GIShui_Skills/releases/tag/gis-data-navigator-v1.2.1) |
+| [找数据 · GIShui Find Data](gis-data-navigator/) | 查找高程、人口、行政区划、建筑、遥感影像等资料 | [下载 v1.2.2 ZIP](https://github.com/hygnic/GIShui_Skills/releases/download/gis-data-navigator-v1.2.2/gis-data-navigator-v1.2.2.zip) · [夸克网盘](https://pan.quark.cn/s/dcb889de431c) | [新手指南](gis-data-navigator/README.md) · [版本记录](https://github.com/hygnic/GIShui_Skills/releases/tag/gis-data-navigator-v1.2.2) |
 
 ## 第一次使用
 
@@ -19,5 +19,7 @@
 > 帮我找全国分省的 12.5 米高程数据，告诉我打开哪个文件夹。
 
 在网盘主库依次打开 `01.DEM` → `07_ALOS_全国分省12.5m高程DEM`，再选择需要的省份。
+
+也可以一次问两项，试试「用『找数据』查找七普的 100 米人口栅格和全国区县级人口统计表，列出各自的网盘路径。」
 
 目录可离线查询。数据文件按需从网盘下载，覆盖范围、精度和使用许可请查看对应数据集的说明。
