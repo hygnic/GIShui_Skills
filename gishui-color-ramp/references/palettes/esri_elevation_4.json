@@ -1,0 +1,61 @@
+{
+  "id": "esri_elevation_4",
+  "name": "柔雅雪峰（Esri Elevation #4）",
+  "source_note": "参考 ArcGIS Pro Elevation #4 柔和自然高程风格；明度干净，叠加矢量路网与注记不抢主体",
+  "interpolation_space": "linear_rgb",
+  "has_snow_cap": true,
+  "reference_elevation_range_m": [
+    0,
+    8800
+  ],
+  "land_m_rgb": [
+    [
+      0.0,
+      [
+        112,
+        153,
+        89
+      ]
+    ],
+    [
+      853.1,
+      [
+        206,
+        237,
+        157
+      ]
+    ],
+    [
+      2330.6,
+      [
+        242,
+        206,
+        133
+      ]
+    ],
+    [
+      4195.7,
+      [
+        194,
+        140,
+        124
+      ]
+    ],
+    [
+      6367.4,
+      [
+        247,
+        229,
+        200
+      ]
+    ],
+    [
+      8800.0,
+      [
+        255,
+        255,
+        255
+      ]
+    ]
+  ]
+}

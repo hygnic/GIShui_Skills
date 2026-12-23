@@ -1,0 +1,45 @@
+{
+  "id": "qgis_dem_screen",
+  "name": "鲜明丘陵（QGIS DEM_screen）",
+  "source_note": "参考 QGIS td/DEM_screen 风格；翠绿→金黄→焦糖棕无雪封顶，适合平原、低山丘陵与教学演示",
+  "interpolation_space": "linear_rgb",
+  "has_snow_cap": false,
+  "reference_elevation_range_m": [
+    0,
+    2400
+  ],
+  "land_m_rgb": [
+    [
+      0.0,
+      [
+        0,
+        132,
+        53
+      ]
+    ],
+    [
+      321.5,
+      [
+        244,
+        240,
+        113
+      ]
+    ],
+    [
+      878.5,
+      [
+        244,
+        189,
+        69
+      ]
+    ],
+    [
+      1581.4,
+      [
+        153,
+        100,
+        43
+      ]
+    ]
+  ]
+}

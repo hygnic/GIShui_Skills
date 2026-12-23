@@ -1,26 +1,25 @@
 # -*- coding: utf-8 -*-
-"""自适应地形色带交付包自动校验器。
-
-校验项目：
-1. QGIS: .qml XML 合法性、singlebandpseudocolor、高程严格单调、RGB 合法；.txt 行格式。
-2. ArcGIS Pro: .lyrx CIMLayerDocument JSON 结构、CIMMultipartColorRamp 权重和=1.0、alpha=100、自定义拉伸区间；
-   .stylx SQLite 表/索引完整性、meta 字段、CLASS=2 Color Scheme 内容 JSON 与尾字节。
-3. ArcMap: .clr 严格 ASCII、无注释行、升序非负整数、RGB 范围 0..255；
-   Mapped8bit GeoTIFF 单波段 uint8 + nodata=255 + 内嵌 ColorMap + 有效 CRS；
-   Precolored RGB GeoTIFF 3 波段 uint8 + 有效 CRS。
-"""
+"""GIS荟地形调色带 · 交付包自动校验器（支持按所选软件校验与双栅格后端）。"""
 from __future__ import annotations
 
 import argparse
 import json
-import sqlite3
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import List, Tuple
 
-import numpy as np
-import rasterio
+_BACKEND = "none"
+try:
+    import rasterio
+    _BACKEND = "rasterio"
+except Exception:
+    try:
+        from osgeo import gdal  # type: ignore
+        gdal.UseExceptions()
+        _BACKEND = "gdal"
+    except Exception:
+        pass
 
 
 def check_qml(path: Path) -> List[str]:
@@ -31,7 +30,6 @@ def check_qml(path: Path) -> List[str]:
     if "<!DOCTYPE qgis" not in text:
         errs.append("QML 缺少 DOCTYPE qgis 声明")
     try:
-        # 跳过 DOCTYPE 行以标准 ElementTree 解析
         xml_str = "\n".join(line for line in text.splitlines() if not line.strip().startswith("<!DOCTYPE"))
         root = ET.fromstring(xml_str)
     except Exception as e:
@@ -129,39 +127,6 @@ def check_lyrx(path: Path) -> List[str]:
     return errs
 
 
-def check_stylx(path: Path) -> List[str]:
-    errs = []
-    if not path.exists():
-        return [f"缺失文件: {path}"]
-    try:
-        con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
-        cur = con.cursor()
-        tables = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        required_tables = {"ITEMS", "CLASSES", "meta", "BINARY_CLASSES", "BINARIES", "STYLE_ITEM_BINARY_REFERENCES"}
-        missing = required_tables - tables
-        if missing:
-            errs.append(f"STYLX 缺少必需表: {sorted(missing)}")
-        meta = dict(cur.execute("SELECT key, value FROM meta").fetchall())
-        if meta.get("content") != "json" or not meta.get("cim_version"):
-            errs.append(f"STYLX meta 字段不完整: {meta}")
-        rows = cur.execute("SELECT ID, CLASS, NAME, CONTENT FROM ITEMS WHERE CLASS=2").fetchall()
-        if not rows:
-            errs.append("STYLX 中缺少 CLASS=2 (Color Scheme) 记录")
-        else:
-            raw_content = rows[0][3]
-            if not raw_content.endswith("\x00"):
-                errs.append("STYLX CONTENT 缺少 Esri 标准尾字节 \\x00")
-            obj = json.loads(raw_content.rstrip("\x00"))
-            if obj.get("type") != "CIMMultipartColorRamp":
-                errs.append(f"STYLX CONTENT type 异常: {obj.get('type')}")
-            if abs(sum(obj.get("weights", [])) - 1.0) > 1e-5:
-                errs.append("STYLX 色带权重总和不为 1.0")
-        con.close()
-    except Exception as e:
-        errs.append(f"STYLX SQLite 检查失败: {e}")
-    return errs
-
-
 def check_arcmap_clr(path: Path) -> List[str]:
     errs = []
     if not path.exists():
@@ -210,41 +175,77 @@ def check_arcmap_rasters(mapped_tif: Path, rgb_tif: Path) -> List[str]:
             errs.append(f"缺失文件({label}): {fp}")
     if errs:
         return errs
+    if _BACKEND == "none":
+        return ["缺少 rasterio 或 osgeo.gdal，无法校验 GeoTIFF 结构"]
 
-    with rasterio.open(mapped_tif) as src:
-        m_crs, m_shape, m_tf = src.crs, (src.height, src.width), src.transform
-        if src.count != 1 or src.dtypes[0] != "uint8":
-            errs.append(f"Mapped8bit 应为单波段 uint8，实际为 {src.count}x{src.dtypes[0]}")
-        if src.nodata != 255:
-            errs.append(f"Mapped8bit nodata 应为 255，实际为 {src.nodata}")
-        if src.crs is None:
+    if _BACKEND == "rasterio":
+        with rasterio.open(mapped_tif) as src:
+            m_crs, m_shape, m_tf = src.crs, (src.height, src.width), src.transform
+            if src.count != 1 or src.dtypes[0] != "uint8":
+                errs.append(f"Mapped8bit 应为单波段 uint8，实际为 {src.count}x{src.dtypes[0]}")
+            if src.nodata != 255:
+                errs.append(f"Mapped8bit nodata 应为 255，实际为 {src.nodata}")
+            if src.crs is None:
+                errs.append("Mapped8bit 缺少 CRS")
+            try:
+                if len(src.colormap(1)) < 255:
+                    errs.append("Mapped8bit 内嵌色表条目不足")
+            except Exception as e:
+                errs.append(f"Mapped8bit 缺少内嵌色表: {e}")
+            arr = src.read(1)
+            valid = arr[arr != 255]
+            if valid.size == 0 or int(valid.min()) < 0 or int(valid.max()) > 254:
+                errs.append("Mapped8bit 有效像元越界或为空")
+        with rasterio.open(rgb_tif) as src:
+            if src.count != 3 or src.dtypes[0] != "uint8":
+                errs.append(f"PrecoloredRGB 应为 3 波段 uint8，实际为 {src.count}x{src.dtypes[0]}")
+            if src.crs is None:
+                errs.append("PrecoloredRGB 缺少 CRS")
+            if src.crs != m_crs or (src.height, src.width) != m_shape or src.transform != m_tf:
+                errs.append("Mapped8bit 与 PrecoloredRGB 空间参考/尺寸/仿射变换不一致")
+            if int(src.read().max()) == 0:
+                errs.append("PrecoloredRGB 全黑")
+    else:
+        ds8 = gdal.Open(str(mapped_tif), gdal.GA_ReadOnly)
+        ds3 = gdal.Open(str(rgb_tif), gdal.GA_ReadOnly)
+        if ds8 is None or ds3 is None:
+            return ["GDAL 打开 ArcMap GeoTIFF 失败"]
+        if ds8.RasterCount != 1 or ds8.GetRasterBand(1).DataType != gdal.GDT_Byte:
+            errs.append("Mapped8bit 应为单波段 Byte")
+        if ds8.GetRasterBand(1).GetNoDataValue() != 255:
+            errs.append("Mapped8bit nodata 应为 255")
+        if not ds8.GetProjection():
             errs.append("Mapped8bit 缺少 CRS")
-        try:
-            cm = src.colormap(1)
-            if len(cm) < 255:
-                errs.append(f"Mapped8bit 内嵌色表条目不足: {len(cm)}")
-        except Exception as e:
-            errs.append(f"Mapped8bit 缺少内嵌色表: {e}")
-        arr = src.read(1)
-        valid = arr[arr != 255]
-        if valid.size == 0 or int(valid.min()) < 0 or int(valid.max()) > 254:
-            errs.append("Mapped8bit 有效像元越界或为空")
+        ct = ds8.GetRasterBand(1).GetRasterColorTable()
+        if ct is None or ct.GetCount() < 255:
+            errs.append("Mapped8bit 缺少内嵌 ColorTable")
+        if ds3.RasterCount != 3 or ds3.GetRasterBand(1).DataType != gdal.GDT_Byte:
+            errs.append("PrecoloredRGB 应为 3 波段 Byte")
+        if (ds8.RasterXSize, ds8.RasterYSize) != (ds3.RasterXSize, ds3.RasterYSize) or ds8.GetGeoTransform() != ds3.GetGeoTransform():
+            errs.append("Mapped8bit 与 PrecoloredRGB 尺寸或仿射变换不一致")
+        ds8 = ds3 = None
+    return errs
 
-    with rasterio.open(rgb_tif) as src:
-        if src.count != 3 or src.dtypes[0] != "uint8":
-            errs.append(f"PrecoloredRGB 应为 3 波段 uint8，实际为 {src.count}x{src.dtypes[0]}")
-        if src.crs is None:
-            errs.append("PrecoloredRGB 缺少 CRS")
-        if src.crs != m_crs or (src.height, src.width) != m_shape or src.transform != m_tf:
-            errs.append("Mapped8bit 与 PrecoloredRGB 空间参考/尺寸/仿射变换不一致")
-        arr = src.read()
-        if int(arr.max()) == 0:
-            errs.append("PrecoloredRGB 全黑")
+
+def check_usage_guide(path: Path, selected_softwares: List[str]) -> List[str]:
+    if not path.exists():
+        return [f"缺失专属使用说明：{path}"]
+    text = path.read_text(encoding="utf-8")
+    errs = []
+    markers = {
+        "qgis": "## QGIS 导入步骤",
+        "arcgispro": "## ArcGIS Pro 导入步骤",
+        "arcmap": "## ArcMap 10.x 使用步骤",
+    }
+    for sw, heading in markers.items():
+        if sw in selected_softwares and heading not in text:
+            errs.append(f"使用说明.md 缺少已选软件章节：{heading}")
+        if sw not in selected_softwares and heading in text:
+            errs.append(f"使用说明.md 不应包含未选软件章节：{heading}")
     return errs
 
 
 def _resolve_out(run_dir: Path, saved_path: str) -> Path:
-    """支持移动输出目录后仍可在目录内定位待校验文件。"""
     local = run_dir / Path(saved_path).name
     return local if local.exists() else Path(saved_path)
 
@@ -255,19 +256,23 @@ def validate_run_dir(run_dir: Path) -> Tuple[bool, List[str]]:
         return False, [f"目录中找不到 *_元数据报告.json: {run_dir}"]
     rep = json.loads(reports[0].read_text(encoding="utf-8"))
     outs = rep["outputs"]
+    selected = rep.get("selected_softwares", ["qgis", "arcgispro", "arcmap"])
 
     all_errs: List[str] = []
-    all_errs.extend(check_qml(_resolve_out(run_dir, outs["qgis_qml"])))
-    all_errs.extend(check_qgis_txt(_resolve_out(run_dir, outs["qgis_txt"])))
-    all_errs.extend(check_lyrx(_resolve_out(run_dir, outs["arcgis_pro_lyrx"])))
-    all_errs.extend(check_stylx(_resolve_out(run_dir, outs["arcgis_pro_stylx"])))
-    all_errs.extend(check_arcmap_clr(_resolve_out(run_dir, outs["arcmap_clr"])))
-    all_errs.extend(
-        check_arcmap_rasters(
-            _resolve_out(run_dir, outs["arcmap_mapped_tif"]),
-            _resolve_out(run_dir, outs["arcmap_precolored_rgb_tif"]),
+    if "qgis" in selected:
+        all_errs.extend(check_qml(_resolve_out(run_dir, outs["qgis_qml"])))
+        all_errs.extend(check_qgis_txt(_resolve_out(run_dir, outs["qgis_txt"])))
+    if "arcgispro" in selected:
+        all_errs.extend(check_lyrx(_resolve_out(run_dir, outs["arcgis_pro_lyrx"])))
+    if "arcmap" in selected:
+        all_errs.extend(check_arcmap_clr(_resolve_out(run_dir, outs["arcmap_clr"])))
+        all_errs.extend(
+            check_arcmap_rasters(
+                _resolve_out(run_dir, outs["arcmap_mapped_tif"]),
+                _resolve_out(run_dir, outs["arcmap_precolored_rgb_tif"]),
+            )
         )
-    )
+    all_errs.extend(check_usage_guide(_resolve_out(run_dir, outs["usage_guide_md"]), selected))
     for k in ("comparison_png", "legend_png", "stops_csv"):
         if not _resolve_out(run_dir, outs[k]).exists():
             all_errs.append(f"缺失交付物({k}): {outs[k]}")
@@ -275,7 +280,7 @@ def validate_run_dir(run_dir: Path) -> Tuple[bool, List[str]]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="校验自适应地形色带三软件交付包")
+    ap = argparse.ArgumentParser(description="校验 GIS荟地形调色带 交付包")
     ap.add_argument("dirs", nargs="+", help="一个或多个输出目录")
     args = ap.parse_args()
 

@@ -1,0 +1,53 @@
+{
+  "id": "esri_elevation_11",
+  "name": "青绿山地（Esri Elevation #11）",
+  "source_note": "参考 ArcGIS Pro Elevation #11 湿润山地风格；青绿低地过渡至暖米雪白，适合流域、江南与西南山地",
+  "interpolation_space": "linear_rgb",
+  "has_snow_cap": true,
+  "reference_elevation_range_m": [
+    0,
+    8800
+  ],
+  "land_m_rgb": [
+    [
+      0.0,
+      [
+        69,
+        138,
+        111
+      ]
+    ],
+    [
+      1179.0,
+      [
+        102,
+        204,
+        170
+      ]
+    ],
+    [
+      3221.0,
+      [
+        249,
+        254,
+        204
+      ]
+    ],
+    [
+      5798.6,
+      [
+        204,
+        170,
+        102
+      ]
+    ],
+    [
+      8800.0,
+      [
+        255,
+        255,
+        255
+      ]
+    ]
+  ]
+}

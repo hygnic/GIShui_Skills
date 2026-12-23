@@ -1,70 +1,71 @@
-# GIS荟调色带 · GIShui Color Ramp
+# GIS荟地形调色带（`gishui-color-ramp`）
 
-把一张 DEM 丢给 AI 或脚本，**不依赖 QGIS / ArcGIS Pro / ArcMap 运行环境**，自动分析地形高程分布、避免“换个地方色带就废掉”（平原绿成一片 / 低丘拉出假雪山 / 高原发暗发闷），并一键导出三款 GIS 软件可直接导入的地形样式文件。
+把一张地形 DEM 丢给 AI 或脚本，**不依赖 QGIS / ArcGIS Pro / ArcMap 运行环境**，内置 6 套经典地形色带（默认 GIS荟「赭石岩彩」，含 ArcGIS Pro 与 QGIS 经典风格），自动根据地形高程分布重排色标，并按需导出目标软件文件与**专属 `使用说明.md`**。
 
 ## 使用前确认（支持 / 不支持）
 
-- **支持**：单波段、单位为米的陆地高程 DEM（GeoTIFF `.tif`，支持超大文件和含局部负高程的滨海/洼地）。
-- **不支持 / 需先处理**：
-  - 彩色卫星影像 / 航拍正射底图（3 波段以上 RGB，脚本会自动拦截提醒）；
-  - 0–65535 拉伸过的 16 位灰度高度图 / Blender 位移图（请先还原真实米制高程，或加 `--no-gamut-clip`）；
-  - 含大片深海的海陆一体 DEM（当前版本默认按陆地单色带处理）；
-  - 四周黑边（如 `-9999`）未设为 NoData 的 DEM（先在 GIS 里定义 NoData 效果更好）。
+- **支持**：单波段、单位为米的陆地高程 DEM（GeoTIFF `.tif`，支持超大文件和局部滨海负高程）。
+- **不支持 / 需先处理**：彩色卫星影像（3 波段以上 RGB 会自动拦截）；0–65535 拉伸过的 16 位高度图/Blender 位移图（请先还原海拔米或加 `--no-gamut-clip`）；含大片深海测深的海陆一体 DEM；外围黑边（如 `-9999`）未定义 NoData 的栅格。
 
-## 快速开始（30 秒跑通）
+## 快速开始
 
-### 1. 环境要求
-- Python 3.10+，安装 3 个基础包即可（无需安装任何 GIS 桌面软件）：
+### 1. 环境准备（默认中国大陆镜像，优先零下载复用）
+
+先做只读体检（不会偷偷联网下载）：
 
 ```bash
-pip install numpy rasterio pillow
+python -X utf8 scripts/setup_env.py
 ```
 
-国内网络较慢时可用清华镜像：
+- 如果电脑已安装 **QGIS** 或 **ArcGIS Pro**，直接用软件自带 Python 3 运行 `scripts/adaptive_colorramp.py` 即可**零下载自动启用 GDAL 后端**（ArcGIS Pro 建议加 `-s`）。
+- 如果电脑仅安装了 **ArcMap 10.x**，可直接用 ArcMap 自带 Python 2.7（内置 `arcpy` + `numpy` + `matplotlib`）**零下载运行** `scripts/adaptive_colorramp_arcmap_py2.py`。
+- 如使用独立 Python 3.10–3.12 且缺少依赖，默认使用**中国大陆镜像（清华源）**安装预编译包：
 
 ```bash
-pip install -i https://pypi.tuna.tsinghua.edu.cn/simple numpy rasterio pillow
+python -X utf8 scripts/setup_env.py --install --venv .venv
 ```
 
-### 2. 一键运行（只需填 DEM 路径）
+或手动执行清华镜像命令（阿里云备选：`https://mirrors.aliyun.com/pypi/simple/`）：
 
-> 提示：路径含空格或中文时请保留双引号；可以直接把 `.tif` 文件拖进命令行窗口自动填入路径。
+```bash
+python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple --only-binary :all: numpy rasterio pillow
+```
+
+### 2. 一键运行
+
+先看内置 6 套色带长什么样（直接打开静态预览图或离线交互网页）：
+- 静态总览图：[references/palettes/palette_gallery.png](references/palettes/palette_gallery.png)
+- 离线交互预览页（可点击复制色号与命令）：[references/palettes/palette_gallery.html](references/palettes/palette_gallery.html)
+
+命令行查看 6 套内置地形色带：
+
+```bash
+python -X utf8 scripts/adaptive_colorramp.py --list-palettes
+```
+
+默认输出全部三款软件（自动在 DEM 同级建输出文件夹，并生成专属 `使用说明.md`）：
 
 ```bash
 python -X utf8 scripts/adaptive_colorramp.py --dem "你的地形DEM.tif"
 ```
 
-默认会在 DEM 同级目录自动创建 `<文件名>_自适应色带/` 文件夹。也可手动指定输出目录和名称：
+仅输出指定软件（如只给 QGIS 用，只生成 QGIS 文件和 QGIS 专属使用说明）或换经典色带：
 
 ```bash
-python -X utf8 scripts/adaptive_colorramp.py --dem "你的地形DEM.tif" --out "./output_sample" --name "示例区域"
+python -X utf8 scripts/adaptive_colorramp.py --dem "你的地形DEM.tif" --software qgis --palette esri_elevation_4
 ```
 
-### 3. （可选）校验导出文件格式是否合规
-
-供交付前自检或开发者排错使用，普通用户直接看预览图并导入软件即可：
+### 3. （可选）交付自检
 
 ```bash
-python -X utf8 scripts/validate_outputs.py "./output_sample"
+python -X utf8 scripts/validate_outputs.py "<输出目录>"
 ```
 
-## 看图不满意怎么调？
+## 输出说明
 
-如果你是通过 AI 对话使用本 Skill，**不用记参数名**，直接告诉 AI“山顶太白了 / 平原绿成一片发闷 / 柴达木底色太绿”，让 AI 自动调参重跑即可。手动调参参考（赭石岩彩：`0.0 柔绿 → 0.25 暖沙黄 → 0.50 浅赭石 → 0.75 深岩褐 → 0.90+ 雪峰白`）：
-- 低山拉出假雪顶 → 加 `--u-top 0.45`
-- 平原/盆地层次不够 → 加 `--alpha 0.65`
-- 高原大面积泛白 → 加 `--gamma 1.18`
-- 高原盆地偏绿 → 加 `--u-bot 0.18`
+每次运行都会在输出目录内自动生成一份与本次所选软件严格匹配的 **`使用说明.md`**，连同对比预览图、色带图例卡与软件文件一并交付：
+- **QGIS**（`--software qgis`）：`*_QGIS.qml`、`*_QGIS_ColorTable.txt`
+- **ArcGIS Pro**（`--software arcgispro`）：`*_ArcGISPro.lyrx`
+- **ArcMap 10.x**（`--software arcmap`）：`*_ArcMap_Mapped8bit.tif` + 同名 `.clr`、`*_ArcMap_Precolored_RGB.tif`
 
-## 输出文件怎么选？
-
-运行结束时终端会按软件打印准确入口文件：
-- **先看效果**：`*_固定vs自适应对比图.png`、`*_色带图例卡.png`
-- **用 QGIS**：拿 `*_QGIS.qml`（推荐）或 `*_QGIS_ColorTable.txt`
-- **用 ArcGIS Pro**：拿 `*_ArcGISPro.lyrx`（推荐）或 `*_ArcGISPro.stylx`
-- **用 ArcMap 10.x**：拿 `*_ArcMap_Mapped8bit.tif`（同文件夹保留同名 `.clr`）或 `*_ArcMap_Precolored_RGB.tif`
-- **通用参考**：`*_色标对照表.csv`、`*_元数据报告.json`
-
-详细的三软件点击步骤与防踩坑提示见 [references/software-import-guide.md](references/software-import-guide.md)。
-
-GIS荟　v0.1.0
+完整三软件通用参考见 [references/software-import-guide.md](references/software-import-guide.md)。

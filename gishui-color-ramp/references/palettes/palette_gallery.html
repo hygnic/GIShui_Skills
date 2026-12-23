@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GIS荟地形调色带 · 内置 6 套参考色带预览</title>
+<style>
+  :root { --bg:#121418; --card:#1b1e24; --bd:#343a44; --fg:#f2f0eb; --dim:#a8adb6; --accent:#e0a866; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px 20px 48px; background:var(--bg); color:var(--fg); font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  header h1 { margin:0 0 8px; font-size:28px; }
+  header p { margin:0 0 24px; color:var(--dim); font-size:15px; line-height:1.6; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .card.is-default { border-color:var(--accent); }
+  .card-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .card-head h2 { display:inline; margin:0 8px 0 6px; font-size:19px; }
+  .num { font-family:Consolas,monospace; color:var(--accent); font-weight:700; }
+  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:#2a303a; color:#cfd6e0; margin-right:6px; }
+  .badge.def { background:rgba(224,168,102,.2); color:var(--accent); border:1px solid rgba(224,168,102,.5); }
+  .cmd-btn { background:#252a33; color:#d8e2f0; border:1px solid #444d5c; border-radius:8px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  .cmd-btn:hover { border-color:var(--accent); color:#fff; }
+  .desc { margin:8px 0 12px; color:var(--dim); font-size:14px; }
+  .bar { height:38px; border-radius:6px; border:1px solid #4c5360; }
+  .ticks { display:flex; justify-content:space-between; font-family:Consolas,monospace; font-size:12px; color:var(--dim); margin:5px 0 12px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; background:#232730; border:1px solid #383f4b; color:#cfd4dc; border-radius:6px; padding:4px 9px; font-family:Consolas,monospace; font-size:12px; cursor:pointer; }
+  .chip:hover { border-color:var(--accent); }
+  .dot { width:14px; height:14px; border-radius:3px; border:1px solid rgba(255,255,255,.25); }
+  footer { margin-top:20px; color:var(--dim); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>GIS荟地形调色带 · 内置 6 套经典地形参考色带</h1>
+    <p>点击右侧按钮复制 <code>--palette &lt;简称&gt;</code>，或在对话中直接报序号/中文名即可切换。任意色带均会自动结合目标 DEM 高程分布进行自适应重排。</p>
+  </header>
+  
+    <section class="card is-default">
+      <div class="card-head">
+        <div>
+          <span class="num">01</span>
+          <h2>赭石岩彩（Terracotta Ochre）</h2>
+          <span class="badge def">默认</span>
+          <span class="badge">含雪峰段</span>
+        </div>
+        <button class="cmd-btn" onclick="copyText('--palette terracotta_ochre', this)">复制 <code>--palette terracotta_ochre</code></button>
+      </div>
+      <p class="desc">默认推荐 · 质感温润，三维底图/挂图/审美出图首选</p>
+      <div class="bar" style="background: linear-gradient(90deg, #7C9A63 0.0%, #93AA6E 6.2%, #ADBB7C 12.5%, #C6C487 18.8%, #D7C189 25.0%, #D9B078 31.2%, #CE9662 37.5%, #BC7C51 43.8%, #A96545 50.0%, #985743 56.2%, #8F5A4D 62.5%, #977064 68.8%, #AA8E84 75.0%, #C7B6AE 81.2%, #E1D8D3 87.5%, #F4F0ED 93.8%, #FCFAF8 100.0%);"></div>
+      <div class="ticks"><span>u=0.0 低地</span><span>0.25</span><span>0.50 中段</span><span>0.75</span><span>1.0 高峰</span></div>
+      <div class="chips"><button class="chip" onclick="copyText('#7C9A63', this)" title="点击复制色号"><span class="dot" style="background:#7C9A63"></span><span>u=0.0 #7C9A63</span></button><button class="chip" onclick="copyText('#CBC489', this)" title="点击复制色号"><span class="dot" style="background:#CBC489"></span><span>u=0.2 #CBC489</span></button><button class="chip" onclick="copyText('#C78C5A', this)" title="点击复制色号"><span class="dot" style="background:#C78C5A"></span><span>u=0.4 #C78C5A</span></button><button class="chip" onclick="copyText('#915646', this)" title="点击复制色号"><span class="dot" style="background:#915646"></span><span>u=0.6 #915646</span></button><button class="chip" onclick="copyText('#C0ADA5', this)" title="点击复制色号"><span class="dot" style="background:#C0ADA5"></span><span>u=0.8 #C0ADA5</span></button><button class="chip" onclick="copyText('#FCFAF8', this)" title="点击复制色号"><span class="dot" style="background:#FCFAF8"></span><span>u=1.0 #FCFAF8</span></button></div>
+    </section>
+    <section class="card ">
+      <div class="card-head">
+        <div>
+          <span class="num">02</span>
+          <h2>柔雅雪峰（Esri Elevation #4）</h2>
+          
+          <span class="badge">含雪峰段</span>
+        </div>
+        <button class="cmd-btn" onclick="copyText('--palette esri_elevation_4', this)">复制 <code>--palette esri_elevation_4</code></button>
+      </div>
+      <p class="desc">明度清透干净，叠加矢量路网与地名注记最不抢主体</p>
+      <div class="bar" style="background: linear-gradient(90deg, #709959 0.0%, #96B974 6.2%, #B2D389 12.5%, #CAE99A 18.8%, #D8E697 25.0%, #E3DC90 31.2%, #EED288 37.5%, #EAC483 43.8%, #DCB181 50.0%, #CC9B7E 56.2%, #CA9B89 62.5%, #DBBAA3 68.8%, #EBD3B9 75.0%, #F8E7CC 81.2%, #FAEFDF 87.5%, #FDF7F0 93.8%, #FFFFFF 100.0%);"></div>
+      <div class="ticks"><span>u=0.0 低地</span><span>0.25</span><span>0.50 中段</span><span>0.75</span><span>1.0 高峰</span></div>
+      <div class="chips"><button class="chip" onclick="copyText('#709959', this)" title="点击复制色号"><span class="dot" style="background:#709959"></span><span>u=0.0 #709959</span></button><button class="chip" onclick="copyText('#CEED9D', this)" title="点击复制色号"><span class="dot" style="background:#CEED9D"></span><span>u=0.2 #CEED9D</span></button><button class="chip" onclick="copyText('#F2CE85', this)" title="点击复制色号"><span class="dot" style="background:#F2CE85"></span><span>u=0.4 #F2CE85</span></button><button class="chip" onclick="copyText('#C28C7C', this)" title="点击复制色号"><span class="dot" style="background:#C28C7C"></span><span>u=0.6 #C28C7C</span></button><button class="chip" onclick="copyText('#F7E5C8', this)" title="点击复制色号"><span class="dot" style="background:#F7E5C8"></span><span>u=0.8 #F7E5C8</span></button><button class="chip" onclick="copyText('#FFFFFF', this)" title="点击复制色号"><span class="dot" style="background:#FFFFFF"></span><span>u=1.0 #FFFFFF</span></button></div>
+    </section>
+    <section class="card ">
+      <div class="card-head">
+        <div>
+          <span class="num">03</span>
+          <h2>青绿山地（Esri Elevation #11）</h2>
+          
+          <span class="badge">含雪峰段</span>
+        </div>
+        <button class="cmd-btn" onclick="copyText('--palette esri_elevation_11', this)">复制 <code>--palette esri_elevation_11</code></button>
+      </div>
+      <p class="desc">清新青绿湿润基调，适合流域水文、江南与西南山地</p>
+      <div class="bar" style="background: linear-gradient(90deg, #458A6F 0.0%, #4F9E81 6.2%, #57AF90 12.5%, #5FBE9E 18.8%, #66CCAA 25.0%, #9DDAB3 31.2%, #C2E7BC 37.5%, #E0F3C4 43.8%, #F9FECC 50.0%, #EFEDB9 56.2%, #E4D9A3 62.5%, #D8C489 68.8%, #CCAA66 75.0%, #DAC4A0 81.2%, #E7DAC6 87.5%, #F4EDE5 93.8%, #FFFFFF 100.0%);"></div>
+      <div class="ticks"><span>u=0.0 低地</span><span>0.25</span><span>0.50 中段</span><span>0.75</span><span>1.0 高峰</span></div>
+      <div class="chips"><button class="chip" onclick="copyText('#458A6F', this)" title="点击复制色号"><span class="dot" style="background:#458A6F"></span><span>u=0.0 #458A6F</span></button><button class="chip" onclick="copyText('#60C1A0', this)" title="点击复制色号"><span class="dot" style="background:#60C1A0"></span><span>u=0.2 #60C1A0</span></button><button class="chip" onclick="copyText('#CFECBF', this)" title="点击复制色号"><span class="dot" style="background:#CFECBF"></span><span>u=0.4 #CFECBF</span></button><button class="chip" onclick="copyText('#E8E1AD', this)" title="点击复制色号"><span class="dot" style="background:#E8E1AD"></span><span>u=0.6 #E8E1AD</span></button><button class="chip" onclick="copyText('#D7BF96', this)" title="点击复制色号"><span class="dot" style="background:#D7BF96"></span><span>u=0.8 #D7BF96</span></button><button class="chip" onclick="copyText('#FFFFFF', this)" title="点击复制色号"><span class="dot" style="background:#FFFFFF"></span><span>u=1.0 #FFFFFF</span></button></div>
+    </section>
+    <section class="card ">
+      <div class="card-head">
+        <div>
+          <span class="num">04</span>
+          <h2>维基学术地形（QGIS wiki-2.0 陆地）</h2>
+          
+          <span class="badge">含雪峰段</span>
+        </div>
+        <button class="cmd-btn" onclick="copyText('--palette qgis_wiki_land', this)">复制 <code>--palette qgis_wiki_land</code></button>
+      </div>
+      <p class="desc">经典维基百科陆地色带，学术论文附图与科普图册耐看</p>
+      <div class="bar" style="background: linear-gradient(90deg, #ACD0A5 0.0%, #A8CDA1 6.2%, #9CC28D 12.5%, #B4C993 18.8%, #CCD4A6 25.0%, #E0E3B4 31.2%, #EEEABF 37.5%, #E5DEB0 43.8%, #D9D0A0 50.0%, #CDBF8B 56.2%, #C4A96E 62.5%, #B8975A 68.8%, #AB8C5F 75.0%, #B2A38A 81.2%, #C4BBAE 87.5%, #DCD9D2 93.8%, #F5F4F2 100.0%);"></div>
+      <div class="ticks"><span>u=0.0 低地</span><span>0.25</span><span>0.50 中段</span><span>0.75</span><span>1.0 高峰</span></div>
+      <div class="chips"><button class="chip" onclick="copyText('#ACD0A5', this)" title="点击复制色号"><span class="dot" style="background:#ACD0A5"></span><span>u=0.0 #ACD0A5</span></button><button class="chip" onclick="copyText('#B9CB95', this)" title="点击复制色号"><span class="dot" style="background:#B9CB95"></span><span>u=0.2 #B9CB95</span></button><button class="chip" onclick="copyText('#EBE5BA', this)" title="点击复制色号"><span class="dot" style="background:#EBE5BA"></span><span>u=0.4 #EBE5BA</span></button><button class="chip" onclick="copyText('#C7B279', this)" title="点击复制色号"><span class="dot" style="background:#C7B279"></span><span>u=0.6 #C7B279</span></button><button class="chip" onclick="copyText('#AF9E83', this)" title="点击复制色号"><span class="dot" style="background:#AF9E83"></span><span>u=0.8 #AF9E83</span></button><button class="chip" onclick="copyText('#F5F4F2', this)" title="点击复制色号"><span class="dot" style="background:#F5F4F2"></span><span>u=1.0 #F5F4F2</span></button></div>
+    </section>
+    <section class="card ">
+      <div class="card-head">
+        <div>
+          <span class="num">05</span>
+          <h2>鲜明丘陵（QGIS DEM_screen）</h2>
+          
+          <span class="badge">无雪封顶</span>
+        </div>
+        <button class="cmd-btn" onclick="copyText('--palette qgis_dem_screen', this)">复制 <code>--palette qgis_dem_screen</code></button>
+      </div>
+      <p class="desc">无雪封顶高对比（绿→金黄→焦糖棕），平原/低山丘陵与教学演示首选</p>
+      <div class="bar" style="background: linear-gradient(90deg, #008435 0.0%, #72A045 6.2%, #9DB752 12.5%, #BDCA5D 18.8%, #D7DB66 25.0%, #EDEB6E 31.2%, #F4EA6D 37.5%, #F4E266 43.8%, #F4D85E 50.0%, #F4CF56 56.2%, #F4C44C 62.5%, #F0B944 68.8%, #E2AC40 75.0%, #D39E3B 81.2%, #C28E36 87.5%, #AF7B31 93.8%, #99642B 100.0%);"></div>
+      <div class="ticks"><span>u=0.0 低地</span><span>0.25</span><span>0.50 中段</span><span>0.75</span><span>1.0 高峰</span></div>
+      <div class="chips"><button class="chip" onclick="copyText('#008435', this)" title="点击复制色号"><span class="dot" style="background:#008435"></span><span>u=0.0 #008435</span></button><button class="chip" onclick="copyText('#C3CE5F', this)" title="点击复制色号"><span class="dot" style="background:#C3CE5F"></span><span>u=0.2 #C3CE5F</span></button><button class="chip" onclick="copyText('#F4E76A', this)" title="点击复制色号"><span class="dot" style="background:#F4E76A"></span><span>u=0.4 #F4E76A</span></button><button class="chip" onclick="copyText('#F4C950', this)" title="点击复制色号"><span class="dot" style="background:#F4C950"></span><span>u=0.6 #F4C950</span></button><button class="chip" onclick="copyText('#D6A13C', this)" title="点击复制色号"><span class="dot" style="background:#D6A13C"></span><span>u=0.8 #D6A13C</span></button><button class="chip" onclick="copyText('#99642B', this)" title="点击复制色号"><span class="dot" style="background:#99642B"></span><span>u=1.0 #99642B</span></button></div>
+    </section>
+    <section class="card ">
+      <div class="card-head">
+        <div>
+          <span class="num">06</span>
+          <h2>经典分层设色（Esri Elevation #1）</h2>
+          
+          <span class="badge">含雪峰段</span>
+        </div>
+        <button class="cmd-btn" onclick="copyText('--palette esri_elevation_1', this)">复制 <code>--palette esri_elevation_1</code></button>
+      </div>
+      <p class="desc">传统经典分层设色（青绿→金黄→绛红→棕→白），科研汇报辨识度高</p>
+      <div class="bar" style="background: linear-gradient(90deg, #AFF0E9 0.0%, #D7F7D3 6.2%, #F7FDBA 12.5%, #D8E19A 18.8%, #89AC6C 25.0%, #74913C 31.2%, #C9B130 37.5%, #F2C222 43.8%, #C79217 50.0%, #8C3503 56.2%, #7E2507 62.5%, #7B390F 68.8%, #8D6F63 75.0%, #A99F9D 81.2%, #C3C3C3 87.5%, #E3E3E3 93.8%, #FDFDFE 100.0%);"></div>
+      <div class="ticks"><span>u=0.0 低地</span><span>0.25</span><span>0.50 中段</span><span>0.75</span><span>1.0 高峰</span></div>
+      <div class="chips"><button class="chip" onclick="copyText('#AFF0E9', this)" title="点击复制色号"><span class="dot" style="background:#AFF0E9"></span><span>u=0.0 #AFF0E9</span></button><button class="chip" onclick="copyText('#CBD892', this)" title="点击复制色号"><span class="dot" style="background:#CBD892"></span><span>u=0.2 #CBD892</span></button><button class="chip" onclick="copyText('#E0BC2B', this)" title="点击复制色号"><span class="dot" style="background:#E0BC2B"></span><span>u=0.4 #E0BC2B</span></button><button class="chip" onclick="copyText('#7F1904', this)" title="点击复制色号"><span class="dot" style="background:#7F1904"></span><span>u=0.6 #7F1904</span></button><button class="chip" onclick="copyText('#A49793', this)" title="点击复制色号"><span class="dot" style="background:#A49793"></span><span>u=0.8 #A49793</span></button><button class="chip" onclick="copyText('#FDFDFE', this)" title="点击复制色号"><span class="dot" style="background:#FDFDFE"></span><span>u=1.0 #FDFDFE</span></button></div>
+    </section>
+  <footer>本页面为 100% 本地离线单文件，无外部网络依赖。</footer>
+</div>
+<script>
+function copyText(txt, btn) {
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  const old = btn.innerHTML;
+  btn.textContent = '已复制: ' + txt;
+  setTimeout(() => btn.innerHTML = old, 1200);
+}
+</script>
+</body>
+</html>

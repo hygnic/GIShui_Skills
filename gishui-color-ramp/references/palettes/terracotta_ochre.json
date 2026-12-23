@@ -1,8 +1,9 @@
 {
   "id": "terracotta_ochre",
   "name": "赭石岩彩（Terracotta Ochre）",
-  "source_note": "GIS荟 赭石岩彩陆地参考色标（线性光插值语义）",
+  "source_note": "只读参考自 GIS荟 190 项目 05_赭石岩彩 原始陆地色标（线性光插值语义）",
   "interpolation_space": "linear_rgb",
+  "has_snow_cap": true,
   "reference_elevation_range_m": [0, 8800],
   "semantic_zones": {
     "lowland_green": [0.0, 0.23],
