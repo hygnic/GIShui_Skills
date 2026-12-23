@@ -1,12 +1,17 @@
 ---
-name: gis-data-navigator
-description: 找数据（GIShui Find Data）。用户想找 GIS荟 网盘中的地理、遥感或地图数据，询问 DEM、行政区划、水系、人口、建筑、OSM、卫星影像等数据在哪里下载，或需要对应目录、分享入口与解压提示时使用。按随包快照离线检索。
+name: gishui-find-data
+version: "1.3.1"
+display_name: "GIS荟数据"
+display_name_en: "GIShui Find Data"
+description: "GIS荟数据（GIShui Find Data）。用户想找 GIS荟 网盘中的地理、遥感或地图数据，询问 DEM、行政区划、水系、人口、建筑、OSM、卫星影像等数据在哪里下载，或需要对应目录、分享入口与解压提示时使用。按随包快照离线检索。"
+description_zh: "按随包目录快照离线检索 GIS荟 分享网盘中的 27 类 GIS、遥感与地图数据（225 条二级记录），快速给出匹配路径、分享入口与解压提示；适用于查询 DEM、行政区划、水系、人口、建筑、OSM、卫星影像等资料。"
+description_en: "Offline search over the bundled GIShui data catalog (27 categories, 225 records) to locate DEM, boundaries, rivers, population, buildings, OSM, and imagery paths with share links and extraction tips."
 metadata:
-  version: "1.2.2"
+  version: "1.3.1"
   author: "GIS荟 (hygnic)"
 ---
 
-# 找数据 · GIShui Find Data
+# GIS荟数据 · GIShui Find Data
 
 用户说出想找的数据即可。查的是「集思荟(GIS荟)收集数据汇总4」的两级目录快照。允许离线查询，下载由用户在网盘内自行选择。无需用户提供账号、Cookie 或本地 GIS 软件。
 

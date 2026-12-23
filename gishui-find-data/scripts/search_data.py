@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""找数据 · GIShui Find Data。检索随包目录快照，只读本地文件。"""
+"""GIS荟数据 · GIShui Find Data。检索随包目录快照，只读本地文件。"""
 import argparse
 import json
 import re
@@ -55,7 +55,7 @@ def normalize(value):
 
 
 def clean_query(query):
-    text = re.sub(r'^请?(?:使用|用|调用)?\s*[「『“"]?(?:找数据|gishui\s+find\s+data|\$?gis-data-navigator|gis数据不太全)[」』”"]?\s*',
+    text = re.sub(r'^请?(?:使用|用|调用)?\s*[「『“"]?(?:gis荟数据|找数据|gishui\s+find\s+data|\$?gishui-find-data|\$?gis-data-navigator|gis数据不太全)[」』”"]?\s*',
                   '', query.strip(), flags=re.I)
     text = re.sub(r'(?:请)?(?:分别)?(?:列出|给出|告诉我|返回|提供)(?:各自|对应|完整|它们|的|分别|具体|在|\s)*'
                   r'(?:网盘|下载|目录|文件夹|存放)*(?:路径|位置|链接|入口|打开哪个文件夹)[。？?！!\s]*$', '', text)
@@ -343,7 +343,7 @@ def show_results(data, links):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='找数据 · GIShui Find Data · 离线查找 GIS荟 网盘目录，例如 全国 12.5米 高程')
+    parser = argparse.ArgumentParser(description='GIS荟数据 · GIShui Find Data · 离线查找 GIS荟 网盘目录，例如 全国 12.5米 高程')
     parser.add_argument('query', nargs='*', help='一个或多个关键词')
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--categories', action='store_true', help='列出一级目录')

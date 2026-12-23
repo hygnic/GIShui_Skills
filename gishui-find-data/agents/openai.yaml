@@ -1,0 +1,4 @@
+interface:
+  display_name: "GIShui Find Data"
+  short_description: "GIS荟数据，离线查询 GIS荟 分享目录、网盘路径和解压方法"
+  default_prompt: "用 $gishui-find-data 帮我找全国分省的 12.5 米高程数据，告诉我打开哪个文件夹。"

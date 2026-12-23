@@ -1,10 +1,10 @@
-# 找数据 · GIShui Find Data
+# GIS荟数据 · GIShui Find Data
 
 想找全国 12.5 米高程、七普人口栅格或长江流域边界？这个 Skill 帮你在 GIS荟 的分享目录中找到存放位置。2026-12-23 核对的快照包含 27 个一级目录、225 条二级记录，其中包括说明文件和迁移提示。安装包内含目录与检索工具，数据文件按需到网盘下载。
 
 ## 第一次使用
 
-从 [GitHub Releases](https://github.com/hygnic/GIShui_Skills/releases/tag/gis-data-navigator-v1.2.2) 的 Assets 或[夸克网盘](https://pan.quark.cn/s/dcb889de431c)下载 `gis-data-navigator-v1.2.2.zip`。夸克下载需要登录。升级时用新版替换原来的 `gis-data-navigator`，刷新后在技能列表中查找 `GIShui Find Data`。只想查目录也可以直接在线打开[完整目录](references/catalog.md)。
+从 [GitHub Releases](https://github.com/hygnic/GIShui_Skills/releases/tag/gishui-find-data-v1.3.1) 的 Assets 或[夸克网盘](https://pan.quark.cn/s/dcb889de431c)下载 `gishui-find-data-v1.3.1.zip`。夸克下载需要登录。升级时用新版替换原来的 `gishui-find-data`（若此前装过旧标识 `gis-data-navigator`，请移除旧目录后安装新版），刷新后在技能列表中查找 `GIShui Find Data` 或 `GIS荟数据`。只想查目录也可以直接在线打开[完整目录](references/catalog.md)。
 
 **直接查目录**　打开[完整目录](references/catalog.md)，按 Ctrl+F 或 ⌘F 搜关键词。试试“七普”、PopSE 或 100m。打开主库并输入提取码 jsan。按完整路径，从 / 左边的名称开始逐层点文件夹。用普通文本编辑器也能查看完整目录。
 
@@ -12,15 +12,15 @@
 
 在线图源请打开[分享杂项](https://pan.baidu.com/s/1c55CkOB-zK9gMjBt3BwdTA?pwd=xajl)，输入提取码 xajl，再点开 20.GIS荟收集在线地图服务。失效时回复公众号「GIS荟」的杂杂项。
 
-**让 AI 帮你找**　在支持 Skill 的应用里导入 ZIP。手动安装时把 ZIP 解压到名为 gis-data-navigator 的单独文件夹，确保打开文件夹就能看到 SKILL.md 和 references，再按应用说明添加这个文件夹。刷新技能列表或新开对话，试着问：
+**让 AI 帮你找**　在支持 Skill 的应用里导入 ZIP。手动安装时把 ZIP 解压到名为 gishui-find-data 的单独文件夹，确保打开文件夹就能看到 SKILL.md 和 references，再按应用说明添加这个文件夹。刷新技能列表或新开对话，试着问：
 
-> 用「找数据」帮我找全国分省的 12.5 米高程数据，告诉我打开哪个文件夹。
+> 用「GIS荟数据」帮我找全国分省的 12.5 米高程数据，告诉我打开哪个文件夹。
 
 答案示例　01.DEM/07_ALOS_全国分省12.5m高程DEM。打开网盘，依次点 01.DEM 和 07_ALOS_全国分省12.5m高程DEM。再按需要进入省份文件夹。快照记录的是目录，实际内容和大小要进网盘查看。
 
 也可以一次找两项。
 
-> 用「找数据」查找七普的 100 米人口栅格和全国区县级人口统计表，列出各自的网盘路径。
+> 用「GIS荟数据」查找七普的 100 米人口栅格和全国区县级人口统计表，列出各自的网盘路径。
 
 在 `06.人口数据` 下，查看区县内部的人口分布可选 `02_2020年第七次人口普查100m分辨率人口栅格(PopSE)`。按区县汇总时，查看 `05_第七次人口普查全国区县级矢量与表格数据`，使用前核对表内字段。
 
@@ -60,4 +60,4 @@ python -X utf8 scripts/search_data.py --links
 
 命令行直接输入关键词，多个条件用空格隔开。若结果提示「相关候选」，请核对尚未确认的条件。例如搜「全国 建筑 高度」会列出带高度的资料，具体城市范围需查看城市清单。
 
-GIS荟　v1.2.2
+GIS荟　v1.3.1
