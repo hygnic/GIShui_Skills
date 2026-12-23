@@ -1,12 +1,13 @@
 # GIS荟 Skills
 
-用自然语言查找 GIS 数据。告诉 AI 你需要的地区、年份和分辨率，它会给出匹配的目录路径和网盘入口。
+面向 GIS 制图与数据查找的开源 AI Skill 集合，让 AI 直接帮你找数据、调地形色带，并输出主流 GIS 软件可用的文件。
 
 ## 已发布的 Skill
 
-| Skill | 用途 | 安装包 | 使用说明 |
+| Skill | 用途 | 安装包 / 源码 | 使用说明 |
 | --- | --- | --- | --- |
 | [GIS荟数据 · GIShui Find Data](gishui-find-data/) | 查找高程、人口、行政区划、建筑、遥感影像等资料 | [下载 v1.3.2 ZIP](https://github.com/hygnic/GIShui_Skills/releases/download/gishui-find-data-v1.3.2/gishui-find-data-v1.3.2.zip) · [夸克网盘](https://pan.quark.cn/s/dcb889de431c) | [新手指南](gishui-find-data/README.md) · [版本记录](https://github.com/hygnic/GIShui_Skills/releases/tag/gishui-find-data-v1.3.2) |
+| [GIS荟调色带 · GIShui Color Ramp](gishui-color-ramp/) | 按 DEM 高程分布自适应生成地形色带，零 GIS 依赖导出 QGIS / ArcGIS Pro / ArcMap 着色文件 | [查看 v0.1.0 源码](gishui-color-ramp/) | [新手指南](gishui-color-ramp/README.md) · [三软件导入指南](gishui-color-ramp/references/software-import-guide.md) |
 
 ## 第一次使用
 

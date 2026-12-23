@@ -1,0 +1,4 @@
+interface:
+  display_name: "GIShui Color Ramp"
+  short_description: "GIS荟调色带，按 DEM 高程分布自适应生成地形色带并导出 QGIS / ArcGIS Pro / ArcMap 文件"
+  default_prompt: "用 $gishui-color-ramp 分析我提供的 DEM 高程分布，生成固定与自适应对比预览图，并导出 QGIS、ArcGIS Pro 和 ArcMap 可用的地形着色文件。"
