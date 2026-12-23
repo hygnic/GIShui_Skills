@@ -4,7 +4,7 @@
 
 ## 第一次使用
 
-从 [GitHub Releases](https://github.com/hygnic/GIShui_Skills/releases/tag/gishui-find-data-v1.3.1) 的 Assets 或[夸克网盘](https://pan.quark.cn/s/dcb889de431c)下载 `gishui-find-data-v1.3.1.zip`。夸克下载需要登录。升级时用新版替换原来的 `gishui-find-data`（若此前装过旧标识 `gis-data-navigator`，请移除旧目录后安装新版），刷新后在技能列表中查找 `GIShui Find Data` 或 `GIS荟数据`。只想查目录也可以直接在线打开[完整目录](references/catalog.md)。
+从 [GitHub Releases](https://github.com/hygnic/GIShui_Skills/releases/tag/gishui-find-data-v1.3.2) 的 Assets 或[夸克网盘](https://pan.quark.cn/s/dcb889de431c)下载 `gishui-find-data-v1.3.2.zip`。夸克下载需要登录。升级时用新版替换原来的 `gishui-find-data`（若此前装过旧标识 `gis-data-navigator`，请移除旧目录后安装新版），刷新后在技能列表中查找 `GIShui Find Data` 或 `GIS荟数据`。只想查目录也可以直接在线打开[完整目录](references/catalog.md)。
 
 **直接查目录**　打开[完整目录](references/catalog.md)，按 Ctrl+F 或 ⌘F 搜关键词。试试“七普”、PopSE 或 100m。打开主库并输入提取码 jsan。按完整路径，从 / 左边的名称开始逐层点文件夹。用普通文本编辑器也能查看完整目录。
 
@@ -60,4 +60,4 @@ python -X utf8 scripts/search_data.py --links
 
 命令行直接输入关键词，多个条件用空格隔开。若结果提示「相关候选」，请核对尚未确认的条件。例如搜「全国 建筑 高度」会列出带高度的资料，具体城市范围需查看城市清单。
 
-GIS荟　v1.3.1
+GIS荟　v1.3.2

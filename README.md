@@ -6,7 +6,7 @@
 
 | Skill | 用途 | 安装包 | 使用说明 |
 | --- | --- | --- | --- |
-| [GIS荟数据 · GIShui Find Data](gishui-find-data/) | 查找高程、人口、行政区划、建筑、遥感影像等资料 | [下载 v1.3.1 ZIP](https://github.com/hygnic/GIShui_Skills/releases/download/gishui-find-data-v1.3.1/gishui-find-data-v1.3.1.zip) · [夸克网盘](https://pan.quark.cn/s/dcb889de431c) | [新手指南](gishui-find-data/README.md) · [版本记录](https://github.com/hygnic/GIShui_Skills/releases/tag/gishui-find-data-v1.3.1) |
+| [GIS荟数据 · GIShui Find Data](gishui-find-data/) | 查找高程、人口、行政区划、建筑、遥感影像等资料 | [下载 v1.3.2 ZIP](https://github.com/hygnic/GIShui_Skills/releases/download/gishui-find-data-v1.3.2/gishui-find-data-v1.3.2.zip) · [夸克网盘](https://pan.quark.cn/s/dcb889de431c) | [新手指南](gishui-find-data/README.md) · [版本记录](https://github.com/hygnic/GIShui_Skills/releases/tag/gishui-find-data-v1.3.2) |
 
 ## 第一次使用
 
