@@ -1,5 +1,5 @@
 {
-  "title": "找数据 · GIShui Find Data · GIS荟云盘目录快照",
+  "title": "GIS荟数据 · GIShui Find Data · GIS荟云盘目录快照",
   "source_collection": "集思荟(GIS荟)收集数据汇总4",
   "scanned_at": "2026-12-23",
   "category_count": 27,
@@ -16,21 +16,35 @@
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "copernicus",
+            "全国",
+            "中国",
+            "高程"
+          ]
         },
         {
           "name": "02_COP哥白尼全球30mDEM-lreep去伪影版(推荐)",
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "copernicus",
+            "高程"
+          ]
         },
         {
           "name": "04_COP哥白尼全球30mDEM分块",
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "copernicus",
+            "高程"
+          ]
         },
         {
           "name": "05_FABDEM_全球30m去林冠与建筑纯地面高程",
@@ -58,14 +72,26 @@
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-09"
+          "updated": "2026-11-09",
+          "tags": [
+            "dem",
+            "高程",
+            "水深",
+            "海洋地形",
+            "bathymetry"
+          ]
         },
         {
           "name": "09_ETOPO2022_全球海陆高程数据(含500米)",
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "dem",
+            "水深",
+            "海洋地形"
+          ]
         },
         {
           "name": "10_FathomDEM_欧亚非高程数据(v1.0)",
@@ -774,14 +800,27 @@
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "建筑",
+            "建筑物",
+            "建筑轮廓",
+            "建筑矢量",
+            "footprint"
+          ]
         },
         {
           "name": "03.CBRA建筑物屋顶数据集",
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "建筑",
+            "建筑轮廓",
+            "屋顶",
+            "建筑矢量"
+          ]
         },
         {
           "name": "04.OMap-GeoDB-OSM数据",
@@ -802,7 +841,17 @@
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "中国",
+            "全国",
+            "建筑",
+            "建筑高度",
+            "楼高",
+            "高度",
+            "10m",
+            "栅格"
+          ]
         },
         {
           "name": "07.全国建成区矢量SUBAD–China",
@@ -830,7 +879,16 @@
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-05"
+          "updated": "2026-11-05",
+          "tags": [
+            "全球",
+            "建筑",
+            "建筑轮廓",
+            "建筑高度",
+            "楼高",
+            "高度",
+            "三维建筑"
+          ]
         },
         {
           "name": "11.2024全国居住区矢量数据",
@@ -915,7 +973,14 @@
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "树冠",
+            "冠层高度",
+            "林冠高度",
+            "森林高度",
+            "植被高度"
+          ]
         },
         {
           "name": "09_31个重点城市1米绿地数据(下载指引与链接)",
@@ -1407,7 +1472,13 @@
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "三维模型",
+            "3dtiles",
+            "三维建筑",
+            "实景三维"
+          ]
         }
       ]
     },
@@ -1457,7 +1528,13 @@
           "is_dir": false,
           "size_bytes": null,
           "size_human": "约 311KB",
-          "updated": "2026-11-06"
+          "updated": "2026-11-06",
+          "tags": [
+            "耕地",
+            "农田",
+            "教程",
+            "指南"
+          ]
         },
         {
           "name": "07_中国土种数据库说明文档(基于第二次全国土壤普查).pdf",
@@ -1667,7 +1744,14 @@
           "is_dir": true,
           "size_bytes": 0,
           "size_human": "目录",
-          "updated": "2026-11-19"
+          "updated": "2026-11-19",
+          "tags": [
+            "夜光",
+            "夜光遥感",
+            "灯光",
+            "viirs",
+            "dmsp"
+          ]
         },
         {
           "name": "02_中国PM2.5细颗粒物浓度空间分布栅格数据",

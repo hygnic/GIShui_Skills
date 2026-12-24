@@ -11,40 +11,83 @@ from urllib.parse import urlsplit
 
 REF = Path(__file__).resolve().parent.parent / 'references'
 GROUPS = [
+    ('中国', '全国', '我国', 'china'),
     ('dem', '高程', '海拔', '数字高程模型', '数字地形模型'),
-    ('buildings', 'building', '建筑'), ('height', '楼高', '高度'),
-    ('outline', 'footprint', '轮廓'), ('population', '人口'),
-    ('统计表', '表格', '数据表'), ('区县级', '县区级', '区县', '县级', '分县'),
+    ('copernicus', '哥白尼', 'cop'),
+    ('buildings', 'building', '建筑', '建筑物'),
+    ('height', '楼高', '高度'),
+    ('outline', 'footprint', '轮廓'),
+    ('population', '人口'),
+    ('统计表', '表格', '数据表'),
+    ('区县级', '县区级', '区县', '县级', '分县'),
     ('watershed', 'river', 'hydrography', '流域', '水体'),
     ('precipitation', 'rainfall', '降水', '降雨'),
+    ('气温', '温度', 'temperature'),
     ('landcover', 'land-cover', 'landuse', '土地覆被', '土地覆盖', '土地利用'),
     ('imagery', 'satellite', '遥感', '影像', '航拍', '卫星影像'),
+    ('夜光', '夜间灯光', '夜光遥感', '灯光', 'viirs', 'dmsp'),
     ('administrative', 'boundary', '行政区划', '行政边界'),
     ('sentinel2', 'sentinel-2', '哨兵2号', '哨兵二号'),
+    ('道路', '路网', '道路网', '公路', 'road', 'roads'),
+    ('高铁', '高速铁路'),
+    ('高校', '大学', '高等院校', '校区'),
+    ('三维模型', '三维建筑模型', '3dtiles', '三维建筑', '实景三维'),
+    ('a级景区', 'a级旅游景区', '旅游景区', '景区', '景点', '风景名胜区'),
+    ('水深', '等深线', 'bathymetry', '海陆水深'),
+    ('树冠', '树冠高度', '冠层', '冠层高度', '林冠高度', 'chm'),
+    ('保护区', '自然保护区'),
+    ('地貌', '地貌类型', '地貌图'),
+    ('冰川', '冰盖', 'glaciated'),
+    ('符号库', '地图符号', '图框', '花边', '样式库'),
+    ('底图', '在线地图', '在线地图服务', '在线图源', '图源', '图源库', '地图图源', 'wms', 'wmts', 'xyz'),
 ]
 TERMS = {word: group for group in GROUPS for word in group}
 TERMS.update({
-    '地形': ('地形', '高程', 'dem'), '县界': ('行政区划', '省界', '县界'),
-    '建筑物': ('建筑物', '建筑', 'building'), '百米': ('100m',),
-    '图幅索引': ('图幅', '接图表'), '文档': ('文档', '手册', '指南', '白皮书'),
+    '地形': ('地形', '高程', 'dem'),
+    '县界': ('行政区划', '省界', '县界'),
+    '省界': ('行政区划', '省界', '县界'),
+    '百米': ('100m',),
+    '图幅索引': ('图幅', '接图表'),
+    '文档': ('文档', '手册', '指南', '白皮书'),
     '压缩包': ('.zip', '.7z', '.rar', '改后缀为zip'),
-    '省界': ('行政区划', '省界', '县界'), '卫星图': ('卫星图', '卫星影像', '影像', '遥感', 'sentinel', 'esri'),
+    '卫星图': ('卫星图', '卫星影像', '影像', '遥感', 'sentinel', 'esri'),
     '七普': ('七普', '第七次人口普查', '人口普查', 'popse'),
     '第七次人口普查': ('第七次人口普查', '人口普查', 'popse'),
     '12.5米': ('12.5米', '12.5m'), '12.5m': ('12.5m', '12.5米'),
     '100米': ('100米', '100m'), '100m': ('100m', '100米'),
     '30米': ('30米', '30m'), '30m': ('30m', '30米'),
-    '图源': ('图源', '在线地图服务', '在线地图图源'),
-    '在线图源': ('在线图源', '在线地图服务', '在线地图图源', '地图图源'),
-    '图源库': ('图源库', '在线地图服务', '在线地图图源'),
     '瓦片': ('瓦片', 'mbtiles', '离线地图'),
-    '地震': ('地震', '震中'), '湿地': ('湿地', '湿地空间分布'),
-    '土壤': ('土壤', '土壤类型'), '地质': ('地质', '地质图'),
-    '铁路': ('铁路', '铁路网', '铁路线路'), '地铁': ('地铁', '轨道交通'),
+    '地震': ('地震', '震中'),
+    '湿地': ('湿地', '湿地空间分布'),
+    '土壤': ('土壤', '土壤类型'),
+    '地质': ('地质', '地质图'),
+    '地质灾害': ('地质灾害', '地灾害', '滑坡'),
+    '铁路': ('铁路', '铁路网', '铁路线路'),
+    '地铁': ('地铁', '轨道交通'),
+    '水库': ('水库', '大坝', '湖泊', '水体'),
+    '耕地': ('耕地', '基本农田', '农田', '土地利用'),
+    'ndvi': ('ndvi', '植被指数'),
+    '绿地': ('绿地', '绿地数据', '植被'),
 })
-KEYS = set(TERMS) | set('分辨率 地形图 地质图 土壤 植被 流域 边界 湿地 逐日 逐月 水资源 水深 地铁 铁路 行政村 历史 统计年鉴 栅格 矢量 无云 图幅 接图表 全国 中国 分省 全球 水系 长江 黄河 月球 火星 白皮书 教程 手册 常住人口总数 人口总数'.split())
-SPLIT = re.compile(r'(\d+(?:\.\d+)?(?:km|m|月)|(?<!\d)(?:19|20)\d{2}年?|[a-z]+[a-z0-9.\-]*|' +
-                   '|'.join(re.escape(w) for w in sorted(KEYS, key=len, reverse=True)) + ')')
+SOFT_MODIFIERS = {'最新', '最新版', '推荐', '免费', '开源', '高清'}
+DERIVED_DEM_TERMS = {'坡度', '坡向', '山体阴影', '等高线', 'slope', 'aspect', 'hillshade', 'contour', 'contours'}
+KEYS = set(TERMS) | SOFT_MODIFIERS | DERIVED_DEM_TERMS | set(
+    '分辨率 地形图 地质图 土壤 植被 流域 边界 湿地 逐日 逐月 水资源 水深 地铁 铁路 行政村 历史 '
+    '统计年鉴 栅格 矢量 无云 图幅 接图表 全国 中国 分省 全球 水系 长江 黄河 月球 火星 白皮书 '
+    '教程 手册 常住人口总数 人口总数 5a 4a 3a 5a景区 4a景区 3a景区 pm2.5 2sfca 3dtiles '
+    '九段线 海岸线 国界 领海基线 禁飞区 房价 长城 避难场所 气象站 蒸散量 径流 岩性 矿产 乡镇 村界 街道'.split()
+)
+SPLIT = re.compile(
+    r'(' + '|'.join(re.escape(w) for w in sorted(KEYS, key=len, reverse=True)) +
+    r'|\d+(?:\.\d+)?(?:km|m|月)|(?<!\d)(?:19|20)\d{2}年?|[a-z]+[a-z0-9.\-]*)'
+)
+YEAR_RE = re.compile(r'^(?:19|20)\d{2}$')
+YEAR_RANGE_RE = re.compile(r'(?<!\d)((?:19|20)\d{2})(s)?\s*[-~–—至到]\s*((?:19|20)\d{2})(?!\d)')
+DECADE_RE = re.compile(r'(?<!\d)((?:19|20)\d{2})s(?![a-z0-9])')
+RES_RE = re.compile(r'^(\d+(?:\.\d+)?)(km|m)$')
+RES_TOKEN_RE = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)(km|m)(?!\d|b(?![a-z0-9])|ib(?![a-z0-9])|p\d)')
+RES_RANGE_RE = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)(km|m)\s*[-~–—至到]\s*(\d+(?:\.\d+)?)(km|m)(?!\d|b(?![a-z0-9])|ib(?![a-z0-9])|p\d)')
+ASCII_TOKEN_RE = re.compile(r'^[a-z0-9][a-z0-9.\-]*$')
 
 
 def normalize(value):
@@ -52,6 +95,10 @@ def normalize(value):
     value = re.sub(r'(?<=\d)\s*(千米|公里)', 'km', value)
     value = re.sub(r'(?<=\d)\s*(米|km|m)', lambda match: 'km' if match[1] == 'km' else 'm', value)
     return re.sub(r'(?<!\d)(\d{2})年', r'20\1年', value)
+
+
+def to_meters(value, unit):
+    return float(value) * (1000.0 if unit == 'km' else 1.0)
 
 
 def clean_query(query):
@@ -64,12 +111,21 @@ def clean_query(query):
     return text.strip(' ，,。？！?!')
 
 
+def extract_preferences(query):
+    text = normalize(clean_query(query))
+    return {
+        'latest': '最新' in text,
+        'recommended': '推荐' in text,
+    }
+
+
 def query_terms(query):
     text = normalize(clean_query(query))
     text = text.replace('数据表', '表格').replace('按省', '分省')
     text = re.sub(r'(?:制作|绘制|做|画)(?:一张)?地形图', ' 高程 ', text)
     text = re.sub(r'(?:哪里|哪些地方|哪些区域|哪儿)的?(?:住的?人|居住的?人|人口|人)(?:最|比较|更)?多|人口分布图?', ' 人口栅格 ', text)
     text = text.replace('人口密度图', '人口 栅格 密度')
+    text = re.sub(r'([345]a)(?:级)?(?:旅游)?景区', r' \1 a级景区 ', text)
     if re.search(r'(?:区县|县区|分县|县级)', text):
         text = re.sub(r'各(?=区县|县区|县级)', '', text)
         text = re.sub(r'(常住)?人口(?:总数|数量|总量)', r'人口统计表 \1人口总数 ', text)
@@ -83,7 +139,9 @@ def query_terms(query):
         for part in SPLIT.split(word):
             if part and part not in {'年', '包', '有', '和', '与', '及', '以及'}:
                 terms.append(re.sub(r'^(\d{4})年$', r'\1', part))
-    return list(dict.fromkeys(terms))
+    terms = list(dict.fromkeys(terms))
+    stripped = [term for term in terms if term not in SOFT_MODIFIERS]
+    return stripped or terms
 
 
 PROVINCE = re.compile(r'北京|天津|上海|重庆|河北|山西|辽宁|吉林|黑龙江|江苏|浙江|安徽|福建|江西|山东|河南|湖北|湖南|'
@@ -138,10 +196,54 @@ def aliases(term):
     return TERMS.get(term, (term,))
 
 
-def term_matches(term, name):
-    if re.fullmatch(r'\d+(?:\.\d+)?(?:km|m|月)?', term):
-        return bool(re.search(r'(?<![\d.])' + re.escape(term) + r'(?!\d)', name))
-    return any(alias in name for alias in aliases(term))
+def alias_in_text(alias, text):
+    if ASCII_TOKEN_RE.fullmatch(alias) and len(alias) <= 2:
+        return bool(re.search(r'(?<![a-z0-9])' + re.escape(alias) + r'(?![a-z0-9])', text))
+    return alias in text
+
+
+def term_matches(term, text):
+    if YEAR_RE.fullmatch(term):
+        year = int(term)
+        if re.search(r'(?<!\d)' + re.escape(term) + r'(?!\d)', text):
+            return True
+        for match in YEAR_RANGE_RE.finditer(text):
+            if int(match[1]) <= year <= int(match[3]):
+                return True
+        for match in DECADE_RE.finditer(text):
+            start = int(match[1])
+            if start <= year <= start + 9:
+                return True
+        return False
+    res = RES_RE.fullmatch(term)
+    if res:
+        target = to_meters(res[1], res[2])
+        for match in RES_TOKEN_RE.finditer(text):
+            if abs(to_meters(match[1], match[2]) - target) < 1e-6:
+                return True
+        for match in RES_RANGE_RE.finditer(text):
+            low = to_meters(match[1], match[2])
+            high = to_meters(match[3], match[4])
+            if min(low, high) <= target <= max(low, high):
+                return True
+        return False
+    if re.fullmatch(r'\d+(?:\.\d+)?月?', term):
+        return bool(re.search(r'(?<![\d.])' + re.escape(term) + r'(?!\d)', text))
+    return any(alias_in_text(alias, text) for alias in aliases(term))
+
+
+def term_specificity(term, text):
+    if alias_in_text(term, text):
+        return 2
+    group = aliases(term)
+    if any(alias_in_text(alias, text) for alias in group[:2]):
+        return 1
+    return 0
+
+
+def latest_year(text):
+    years = [int(y) for y in re.findall(r'(?<!\d)((?:19|20)\d{2})(?!\d)', text) if 1900 <= int(y) <= 2035]
+    return max(years) if years else 0
 
 
 def load_file(name):
@@ -193,63 +295,107 @@ def read_index():
 
 
 def anchor_terms(terms):
-    general = {'全国', '中国', '全球', '世界', '我国', '分省', '矢量', '栅格', '资料', '文件', '合集'}
+    general = {'全国', '中国', '全球', '世界', '我国', 'china', '分省', '矢量', '栅格', '资料', '文件', '合集'}
     return [term for term in terms if term not in general and
             not re.fullmatch(r'(?:(?:19|20)\d{2}年?|\d+(?:\.\d+)?(?:km|m|月))', term)]
 
 
 def search_one(catalog, query, code):
     terms = query_terms(query)
+    prefs = extract_preferences(query)
     anchors = anchor_terms(terms)
     topics = [term for term in anchors if term in TERMS or term in {'水系', '地质图', '教程', '白皮书', '手册'}]
     resolutions = [term for term in terms if re.fullmatch(r'\d+(?:\.\d+)?k?m', term)]
     planets = [term for term in terms if term in {'火星', '月球'}]
     required = topics or anchors or resolutions or terms
-    building_query = any(term in TERMS['建筑'] or term == '建筑物' for term in terms)
+    building_query = any(term in TERMS['建筑'] for term in terms)
     elevation_query = any(term in TERMS['dem'] for term in terms)
-    results = []
-    for category in catalog['categories']:
-        if code and category['code'] != code:
-            continue
-        # A migration notice or empty level remains visible when listing that category.
-        category_only = category['code'] == '24' or not category['items']
-        for item in ([{}] if category_only else category['items']):
-            name = item.get('name', '')
-            title = normalize(name or category['name'])
+    derived_dem = any(term in DERIVED_DEM_TERMS for term in terms)
+    doc_query = any(term in {'文档', '手册', '指南', '白皮书', '教程', '规范', 'pdf'} for term in terms)
+
+    def run_pass(include_category):
+        results = []
+        for category in catalog['categories']:
+            if code and category['code'] != code:
+                continue
+            category_only = category['code'] == '24' or not category['items']
+            cat_title = normalize(category['name'])
             if category['code'] == '24':
-                title += ' 在线地图服务'
-            missing = [term for term in terms if not term_matches(term, title)]
-            if query and normalize(query) == normalize(name):
-                missing = []
-            if not code:
-                if not any(term not in missing for term in required):
-                    continue
-                if any(term in missing for term in planets) or (not planets and category['code'] == '17' and topics):
-                    continue
-                if elevation_query and not term_matches('dem', title):
-                    continue
-                if building_query and not elevation_query and (category['code'] == '01' or not term_matches('建筑', title)):
-                    continue
-            score = sum(term_matches(term, title) for term in terms)
-            score += 2 * sum(term not in missing for term in topics)
-            if category['code'] == '22' and 'osm' in terms:
-                score += 1
-            if category['code'] == '31' and any(term in TERMS['影像'] for term in terms):
-                score += 1
-            results.append(dict(category=category['name'], category_code=category['code'],
-                                path=category['name'] + ('/' + name if name else ''), name=name,
-                                is_dir=item.get('is_dir', True),
-                                size_human=item.get('size_human', '一级目录'),
-                                updated=item.get('updated', category['updated']),
-                                hint=item.get('hint', ''), missing=missing, score=score))
-    results.sort(key=lambda result: (-result['score'], len(result['missing']), result['path']))
+                cat_title += ' 在线地图服务 在线地图 底图 图源 天地图 wms wmts xyz'
+            allow_cat = include_category or category_only or len(category['items']) <= 3
+            for item in ([{}] if category_only else category['items']):
+                name = item.get('name', '')
+                tags = ' '.join(item.get('tags', []))
+                item_title = normalize((name or category['name']) + (' ' + tags if tags else ''))
+                title = (item_title + ' ' + cat_title) if allow_cat else item_title
+                missing = [term for term in terms if not term_matches(term, title)]
+                if query and normalize(query) == normalize(name):
+                    missing = []
+                if not code:
+                    if not any(term not in missing for term in required):
+                        continue
+                    if any(term in missing for term in planets) or (not planets and category['code'] == '17' and topics):
+                        continue
+                    if elevation_query and category['code'] != '01' and not term_matches('dem', title):
+                        continue
+                    if building_query and not elevation_query and (category['code'] == '01' or not term_matches('建筑', title)):
+                        continue
+                primary_hits = sum(term_matches(term, item_title) for term in terms)
+                all_hits = sum(term not in missing for term in terms)
+                spec_bonus = sum(term_specificity(term, item_title) for term in terms if term not in missing)
+                score = all_hits + primary_hits + spec_bonus
+                score += 2 * sum(term not in missing for term in topics)
+                if category['code'] == '22' and 'osm' in terms:
+                    score += 1
+                if category['code'] == '31' and any(term in TERMS['影像'] for term in terms):
+                    score += 1
+                results.append(dict(
+                    category=category['name'], category_code=category['code'],
+                    path=category['name'] + ('/' + name if name else ''), name=name,
+                    is_dir=item.get('is_dir', True),
+                    size_human=item.get('size_human', '一级目录'),
+                    updated=item.get('updated', category['updated']),
+                    hint=item.get('hint', ''), missing=missing, score=score,
+                    _doc=1 if (category['code'] == '21' and not doc_query) else 0,
+                    _rec=1 if '推荐' in name else 0,
+                    _latest=1 if '最新' in name else 0,
+                    _year=latest_year(item_title),
+                ))
+        return results
+
+    results = run_pass(False)
+    if not results and not code and terms:
+        results = run_pass(True)
+    if prefs['latest']:
+        results.sort(key=lambda r: (len(r['missing']), r['_doc'], -r['score'], -r['_latest'], -r['_year'], -r['_rec'], r['path']))
+    else:
+        results.sort(key=lambda r: (len(r['missing']), r['_doc'], -r['score'], -r['_rec'], -r['_latest'], -r['_year'], r['path']))
     if results and not code:
-        best = min(len(result['missing']) for result in results)
-        results = [result for result in results if len(result['missing']) == best]
+        best = min(len(r['missing']) for r in results)
+        results = [r for r in results if len(r['missing']) == best]
         if best and topics:
-            best_topics = min(len(set(topics).intersection(result['missing'])) for result in results)
-            results = [result for result in results if len(set(topics).intersection(result['missing'])) == best_topics]
-    return results, resolutions
+            best_topics = min(len(set(topics).intersection(r['missing'])) for r in results)
+            results = [r for r in results if len(set(topics).intersection(r['missing'])) == best_topics]
+    for r in results:
+        r.pop('_doc', None)
+        r.pop('_rec', None)
+        r.pop('_latest', None)
+        r.pop('_year', None)
+    guidance = []
+    if not results and derived_dem:
+        guidance.append('快照未单列坡度/坡向/山体阴影/等高线成品，可下载 01.DEM 下的高程数据（运行 --list 01 查看），在 QGIS 或 ArcGIS 中派生计算。')
+    if elevation_query and '1m' in resolutions and results and all('1m' in r['missing'] for r in results):
+        guidance.append('注意：12类收录的 Meta 1米数据是树冠高度模型（CHM），不是地面高程 DEM。')
+    return results, resolutions, guidance
+
+
+def match_unzip_passwords(links, paths):
+    matched = []
+    for entry in links.get('unzip_passwords', []):
+        epath = entry.get('path', '')
+        if any(epath == path or epath.startswith(path + '/') for path in paths):
+            matched.append(entry)
+    return matched
 
 
 def search(catalog, links, query, code, limit):
@@ -262,7 +408,7 @@ def search(catalog, links, query, code, limit):
     matches = [search_one(catalog, part, code) for part in requests]
     # 优先给每个需求留一个位置，再按相关性轮流补齐。
     ordered = {}
-    for row in zip_longest(*(items for items, _ in matches)):
+    for row in zip_longest(*(items for items, _, _ in matches)):
         for item in row:
             if item:
                 ordered.setdefault(item['path'], item)
@@ -270,20 +416,25 @@ def search(catalog, links, query, code, limit):
     shown = results if code else results[:limit]
     codes = {result['category_code'] for result in shown}
     paths = {result['path'] for result in shown}
+    unzip_passwords = match_unzip_passwords(links, paths)
     groups = []
-    for part, (items, resolutions) in zip(requests, matches):
+    for part, (items, resolutions, guidance) in zip(requests, matches):
         visible = [item for item in items if item['path'] in paths]
         unresolved = [term for term in resolutions if items and all(term in item['missing'] for item in items)]
         groups.append(dict(query=part, total_matches=len(items), shown=len(visible), results=visible,
-                           partial=bool(items and items[0]['missing']), unconfirmed_resolutions=unresolved))
+                           partial=bool(items and items[0]['missing']), unconfirmed_resolutions=unresolved,
+                           guidance=guidance))
+    all_guidance = list(dict.fromkeys(note for g in groups for note in g['guidance']))
     data = dict(query=query, scanned_at=catalog['scanned_at'], total_matches=len(results), shown=len(shown),
                 unconfirmed_resolutions=list(dict.fromkeys(term for g in groups for term in g['unconfirmed_resolutions'])),
+                guidance=all_guidance,
                 results=shown, partial=bool(shown) and any(g['partial'] or not g['shown'] for g in groups),
                 share_links=links['platforms'] if codes - {'24'} else {},
                 direct_item_links=[entry for entry in links['direct_item_links']
                                    if entry['category'] + '/' + entry['item'] in paths],
                 special_channels=[entry for entry in links['special_channels']
-                                  if entry['match_category_code'] in codes])
+                                  if entry['match_category_code'] in codes],
+                unzip_passwords=unzip_passwords)
     if len(groups) > 1:
         data['groups'] = groups
     return data
@@ -307,15 +458,19 @@ def show_links(data, links):
         print('打开分享后按编号逐层查找。主库入口失效时，在公众号「GIS荟」回复', links['wechat_keyword'])
 
 
-def show_group(data, scanned_at):
+def show_group(data, scanned_at, unzip_passwords):
     if not data['shown']:
         if data['total_matches']:
             print('已达到显示上限，请增大 --max 或单独查询这一项。')
         else:
             print(scanned_at, '的快照未找到匹配项。请试用更短的词，或运行 --categories 查看目录。')
+        for note in data.get('guidance', []):
+            print(note)
         return
     if data['unconfirmed_resolutions']:
         print('快照未确认符合 ' + '、'.join(data['unconfirmed_resolutions']) + ' 分辨率的结果。下列其他规格仅供参考。')
+    for note in data.get('guidance', []):
+        print(note)
     label = '相关候选，以下条件尚未确认' if data['partial'] else '目录匹配'
     print(f"{scanned_at} 快照：{label}，显示 {data['shown']}/{data['total_matches']} 条。")
     for result in data['results']:
@@ -326,19 +481,27 @@ def show_group(data, scanned_at):
             if not result['name']:
                 print('  快照缺少二级明细，请打开主库查看该目录。')
             if result['hint']:
-                print(' ' + result['hint'])
+                print('  ' + result['hint'])
+            else:
+                for entry in unzip_passwords:
+                    epath = entry.get('path', '')
+                    if epath == result['path'] or epath.startswith(result['path'] + '/'):
+                        extra = (' ' + entry['note']) if entry.get('note') else ''
+                        print('  解压密码：' + entry['archive_code'] + extra)
         missing = [term for term in result['missing'] if term not in data['unconfirmed_resolutions']]
         if missing:
             print('  请在网盘目录内核实：' + '、'.join(missing))
-    if any(item['name'].lower().endswith(('.zip', '.rar', '.7z')) for item in data['results']):
+    if any(item['name'].lower().endswith(('.zip', '.rar', '.7z')) or '改后缀为zip' in item['name'].lower()
+           for item in data['results']):
         print('下载齐全部分卷后解压副本。若提示输入密码，用 --links 查看已知解压说明，或查看同目录说明文件。')
 
 
 def show_results(data, links):
+    unzip_passwords = data.get('unzip_passwords', [])
     for group in data.get('groups', [data]):
         if 'groups' in data:
             print('【' + group['query'] + '】')
-        show_group(group, data['scanned_at'])
+        show_group(group, data['scanned_at'], unzip_passwords)
     show_links(data, links)
 
 

@@ -1,0 +1,5 @@
+返回Gishui-*.lnk
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
