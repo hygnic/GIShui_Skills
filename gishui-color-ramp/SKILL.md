@@ -1,14 +1,14 @@
 ---
 name: gishui-color-ramp
-version: "0.2.2"
+version: "0.2.3"
 display_name: "GIS荟地形调色带"
 display_name_en: "GIShui Terrain Color Ramp"
 description: "GIS荟地形调色带（GIShui Terrain Color Ramp）。当用户需要给 DEM 地形数据生成自适应色带、解决换地区套用固定色带发闷或拉出假雪山问题、切换内置 6 套经典地形风格，或按需导出 QGIS（.qml/.txt）、ArcGIS Pro（.lyrx）、ArcMap（映射栅格+.clr / 预着色 RGB GeoTIFF）及专属使用说明时启用。属于 Tier 2（零 GIS 软件依赖内核 + 多软件交付型）。"
-description_zh: "按 DEM 高程分布自适应重排地形色带，内置 6 套经典风格预览，支持三款 GIS 软件自带 Python 零下载运行与按需导出专属使用说明。"
-description_en: "Adaptive terrain color ramp generator for DEM GeoTIFFs with 6 built-in previewed palettes, zero-download GIS Python reuse, and on-demand exports for QGIS, ArcGIS Pro, and ArcMap."
+description_zh: "按 DEM 高程分布自适应重排地形色带，内置 6 套经典风格预览，支持三款 GIS 软件自带 Python 零下载运行与按需导出专属使用说明。由Astra6.3监督调整制作"
+description_en: "Adaptive terrain color ramp generator for DEM GeoTIFFs with 6 built-in previewed palettes, zero-download GIS Python reuse, and on-demand exports for QGIS, ArcGIS Pro, and ArcMap. Supervised and refined by Astra6.3."
 metadata:
   author: "GIS荟 (hygnic)"
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # GIS荟地形调色带（`gishui-color-ramp`）

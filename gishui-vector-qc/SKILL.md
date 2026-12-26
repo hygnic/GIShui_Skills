@@ -1,14 +1,14 @@
 ---
 name: gishui-vector-qc
-version: "1.1.1"
+version: "1.1.2"
 display_name: "GIS荟矢量快检"
 display_name_en: "GIShui Vector QC"
 description: "只读检查 FileGDB、单个 SHP 或文件夹内的 Shapefile。适用于 GIS 入库前自查，排查尖锐角、自相交、悬挂点、过冲欠伸、面重叠与缝隙、重复要素、属性值域和坐标系问题。可选国土调查模板，输出 HTML 报告、Excel 明细、SHP 错误定位文件夹和 JSON。"
-description_zh: "只读快检 FileGDB 与 SHP 的 65 项几何、拓扑、属性与坐标系问题，输出 HTML 报告、Excel 明细和 SHP 错误定位图层。"
-description_en: "Read-only vector QC for FileGDB and Shapefiles across 65 geometry, topology, attribute, and CRS rules, outputting HTML, Excel, and SHP error layers."
+description_zh: "只读快检 FileGDB 与 SHP 的 65 项几何、拓扑、属性与坐标系问题，输出 HTML 报告、Excel 明细和 SHP 错误定位图层。由Astra6.3监督调整制作"
+description_en: "Read-only vector QC for FileGDB and Shapefiles across 65 geometry, topology, attribute, and CRS rules, outputting HTML, Excel, and SHP error layers. Supervised and refined by Astra6.3."
 metadata:
   author: "GIS荟 (hygnic)"
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # GIS荟矢量快检
