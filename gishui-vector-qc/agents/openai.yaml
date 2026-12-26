@@ -1,0 +1,4 @@
+interface:
+  display_name: "GIShui Vector QC"
+  short_description: "只读检查文件地理数据库或散装 SHP，输出拓扑疑点、错误图层和质检报告"
+  default_prompt: "请用 $gishui-vector-qc 快检给定的 GDB 或 SHP 文件夹，列出优先处理的问题及其位置。"

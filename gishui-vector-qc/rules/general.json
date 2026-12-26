@@ -1,0 +1,16 @@
+{
+  "name": "通用矢量快检",
+  "thresholds": {
+    "angle_deg": 20,
+    "short_m": 0.01,
+    "near_point_m": 0.05,
+    "reach_m": 0.5,
+    "small_m2": 1.0,
+    "thin_ratio_m": 0.2,
+    "compactness": 0.08,
+    "area_tolerance_m2": 0.01,
+    "length_tolerance_m": 0.01
+  },
+  "layers": {},
+  "relations": []
+}

@@ -1,12 +1,13 @@
 # GIS荟 Skills
 
-面向 GIS 制图与数据查找的开源 AI Skill 集合，让 AI 直接帮你找数据、调地形色带，并输出主流 GIS 软件可用的文件。
+面向 GIS 制图、数据查找与矢量质检的开源 AI Skill 集合，让 AI 直接帮你找数据、调地形色带、做矢量拓扑快检，并输出主流 GIS 软件可用的文件。
 
 ## 已发布的 Skill
 
 | Skill | 用途 | 安装包 / 源码 | 使用说明 |
 | --- | --- | --- | --- |
 | [GIS荟数据 · GIShui Find Data](gishui-find-data/) | 查找高程、人口、行政区划、建筑、遥感影像等资料 | [下载 v1.4.0 ZIP](https://github.com/hygnic/GIShui_Skills/releases/download/gishui-find-data-v1.4.0/gishui-find-data-v1.4.0.zip) · [夸克网盘](https://pan.quark.cn/s/dcb889de431c) | [新手指南](gishui-find-data/README.md) · [版本记录](https://github.com/hygnic/GIShui_Skills/releases/tag/gishui-find-data-v1.4.0) |
+| [GIS荟矢量快检 · GIShui Vector QC](gishui-vector-qc/) | 只读检查 FileGDB / SHP 的 65 项几何、拓扑、属性与坐标系问题，可选国土调查模板，输出 HTML 报告、Excel 明细与按原坐标系分层的 SHP 错误定位文件夹 | [下载 v1.1.0 ZIP](https://github.com/hygnic/GIShui_Skills/releases/download/gishui-vector-qc-v1.1.0/gishui-vector-qc-v1.1.0.zip) · [夸克网盘](https://pan.quark.cn/s/c3806ae646f3) | [新手指南](gishui-vector-qc/README.md) · [检查范围](gishui-vector-qc/references/检查范围.md) · [版本记录](https://github.com/hygnic/GIShui_Skills/releases/tag/gishui-vector-qc-v1.1.0) |
 | [GIS荟地形调色带 · GIShui Terrain Color Ramp](gishui-color-ramp/) | 按 DEM 高程分布自适应重排地形色带，内置 6 套经典风格预览，支持三软件自带 Python 零下载运行与按需导出 QGIS / ArcGIS Pro / ArcMap 文件及专属使用说明 | [查看 v0.2.0 源码](gishui-color-ramp/) | [新手指南](gishui-color-ramp/README.md) · [6 套色带预览](gishui-color-ramp/references/palettes/palette_gallery.png) · [三软件导入参考](gishui-color-ramp/references/software-import-guide.md) |
 
 ## 第一次使用

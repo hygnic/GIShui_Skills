@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@ · GIS荟矢量快检</title>
+<style>
+:root{color-scheme:light;--ink:#102f35;--muted:#526a71;--line:#dce4e6;--teal:#006d61;--red:#b6293d;--gold:#975400;--blue:#276390}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:15px/1.6 Inter,"Microsoft YaHei",sans-serif}main{max-width:1180px;margin:0 auto;padding:36px 28px 65px}
+header,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{background:#103f40;color:white;padding:14px max(26px,calc((100% - 1124px)/2))}header strong{font-size:18px}header span{color:#bee2da;font-size:13px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.03em;word-break:break-all}h2{font-size:19px}small,p,summary{color:var(--muted);font-size:14px}nav{gap:10px}a,button{font:inherit;cursor:pointer;border:1px solid #b7cfca;border-radius:7px;color:var(--teal);padding:7px 13px;background:white;text-decoration:none}a:first-child,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}a:hover,button:hover{box-shadow:0 0 0 2px #96cbc0}
+#notice{margin-top:20px;padding:12px 16px;background:#fff0d5;color:#844501;border-left:4px solid #c17908}.numbers,section,details{background:white;border:1px solid var(--line);border-radius:12px;margin-top:22px;padding:22px} .numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px} .numbers div{padding:0 14px;border-left:1px solid var(--line)}.numbers div:first-child{border:0}.numbers b{display:block;font-size:30px;font-weight:650;letter-spacing:-.03em}b,td{font-variant-numeric:tabular-nums}.错误{color:var(--red)}.警告{color:var(--gold)}.提示{color:var(--blue)}.overflow{overflow:auto}table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14px;text-align:left}th,td{border-bottom:1px solid var(--line);padding:10px 12px}th{background:#f2f6f6;font-weight:500;color:var(--muted);white-space:nowrap}td:nth-child(1){min-width:120px;overflow-wrap:anywhere}td:last-child{min-width:180px;max-width:380px;overflow-wrap:anywhere}tr:last-child td{border:0}tr:hover{background:#f9fbfb}input{padding:9px 12px;font:inherit;border:1px solid #bad0cf;border-radius:7px;max-width:100%}.bars{min-width:145px;display:flex;align-items:center;gap:10px}.bars i{display:block;height:8px;border-radius:3px;background:currentColor;min-width:2px}.bars b{min-width:55px;text-align:right}
+#examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;margin-top:18px}article{overflow-wrap:anywhere}canvas{width:100%;display:block;background:#f1f6f5;border-radius:6px;margin-bottom:8px}article p{font-size:13px}summary{cursor:pointer;color:var(--teal);font-weight:600}li{overflow-wrap:anywhere}footer{margin-top:25px;color:var(--muted)}
+@media(max-width:720px){main{padding:22px 12px}.numbers{grid-template-columns:repeat(2,1fr)}.numbers,section,details{padding:14px}.numbers div{border:0}.numbers b{font-size:24px}button{padding:5px 9px}th,td{padding:7px}}
+@media print{header,nav,button,input{display:none}body{background:white}main{padding:0}section{padding:10px}article,tr{break-inside:avoid}#examples{grid-template-columns:repeat(3,1fr)}table{font-size:11px}.overflow{overflow:visible}.bars i{display:none}.bars{min-width:55px}}
+</style>
+</head>
+<body>
+<header><strong>GIS荟 · 矢量快检</strong><span id="stamp"></span></header>
+<main>
+<div class="flex"><div><h1>@@TITLE@@</h1><p id="subtitle"></p></div>
+<nav><a href="02_问题明细.xlsx" download>问题明细 Excel</a><a href="03_错误定位/" id="shp">错误定位 SHP 文件夹</a><button id="print">打印</button></nav></div>
+<div hidden id="notice"></div>
+<div class="numbers" id="numbers"></div>
+<section><div class="flex"><h2>问题分布</h2><nav id="filters"></nav></div>
+<p id="spatial"></p><p id="files"></p>
+<div class="overflow"><table><thead><tr><th>规则</th><th>等级</th><th>问题数</th><th>复核建议</th></tr></thead><tbody id="stats"></tbody></table></div></section>
+<section><div class="flex"><h2>图层检查结果</h2><input id="query" placeholder="按图层名筛选" aria-label="按图层名筛选"></div><div class="overflow"><table><thead><tr><th>源图层</th><th>类型</th><th>已读要素</th><th>错误</th><th>警告</th><th>提示</th><th>状态</th><th>量算方式</th></tr></thead><tbody id="layers"></tbody></table></div></section>
+<section id="land" hidden><h2>国土专项实检量</h2><p>列出实际参与计算的数量。0 表示缺少可检查对象，不能据此认定合格。</p><div class="overflow"><table><thead><tr><th>源图层</th><th>GT01 图斑部件</th><th>GT02 面积收支</th><th>GT03 扣除系数</th><th>GT04 空间参考</th></tr></thead><tbody id="landRows"></tbody></table></div></section>
+<section id="preview"><h2>定位样例</h2><p>红色标出每类首个可定位问题，灰色为相关几何。编号对应 Excel 的问题ID 和 SHP 的 issue_id。</p><div id="examples"></div></section>
+<details id="limits"><summary id="skipped"></summary><ul id="notes"></ul></details>
+<footer><p id="versions"></p><p>本地二维预检 · 业务验收请按项目适用标准复核。<a href="04_质检摘要.json">摘要 JSON</a> <a href="05_本次质检规则.json">本次参数</a></p></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el = id => document.getElementById(id);
+const data = JSON.parse(el('data').textContent);
+const levels = ['错误','警告','提示'];
+const fmt = n => (n || 0).toLocaleString('zh-CN');
+function add(parent, tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  parent.append(node);
+  return node;
+}
+el('print').onclick = () => window.print();
+el('stamp').textContent = data.time.replace('T',' ').slice(0,19)+'  ·  v'+data.versions.skill;
+el('subtitle').textContent = [data.name, data.mode==='full'?'全面检查':'快速检查',data.status,data.seconds+' 秒'].join('  /  ');
+if (data.status !== '完成') {
+  el('notice').hidden = false;
+  el('notice').textContent = '部分检查未完成。请先查看下方的未检说明，再判断数据质量。';
+}
+for (const [title, number] of [['图层',data.layers.length],['已读要素',data.features],...levels.map(key=>[key,data.counts[key]])]) {
+  const node=add(el('numbers'),'div');
+  add(node,'small',title);
+  add(node,'b',fmt(number),title);
+}
+const rows=[];
+for (const [rule, value] of Object.entries(data.by_rule)) {
+  for (const level of levels) {
+    if (value.counts[level]) rows.push({label:rule+' '+value.name,level,n:value.counts[level],advice:value.advice});
+  }
+}
+rows.sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level)||b.n-a.n);
+function drawStats(selected) {
+  for (const b of el('filters').children) b.setAttribute('aria-pressed',b.textContent===selected);
+  el('stats').replaceChildren();
+  const list=rows.filter(r=>selected==='全部'||r.level===selected);
+  const max=Math.max(1,...list.map(r=>r.n));
+  for (const item of list) {
+    const tr=add(el('stats'),'tr');
+    add(tr,'td',item.label);
+    add(tr,'td',item.level,item.level);
+    const bars=add(add(tr,'td'),'div',undefined,'bars '+item.level);
+    add(bars,'b',fmt(item.n));
+    add(bars,'i').style.width=(item.n/max*66)+'%';
+    add(tr,'td',item.advice);
+  }
+  if (!list.length) add(add(el('stats'),'tr'),'td','已执行检查中无此类问题。').colSpan=4;
+}
+for (const key of ['全部',...levels]) add(el('filters'),'button',key).onclick=()=>drawStats(key);
+drawStats('全部');
+const files=Object.entries(data.spatial_layers);
+let message='共 '+fmt(data.issues)+' 条问题，已定位 '+fmt(data.located)+' 条。';
+if (data.issues>data.located) message+='其余 '+fmt(data.issues-data.located)+' 条请查 Excel 明细。';
+if (files.length) {
+  el('files').textContent=files.map(([name,info])=>name+'（'+fmt(info.records)+' 条）').join(' · ');
+  message+='移动定位图层时请复制整个文件夹。';
+  if (files.some(([,info])=>info.shortened)) message+='SHP 中带省略号的长文本可在 Excel 查看全文。';
+} else {
+  el('shp').hidden=true;
+  message+='本次定位文件夹为空。';
+}
+el('spatial').textContent=message;
+const ranked=data.layers.slice().sort((a,b)=>(b.counts['错误']||0)-(a.counts['错误']||0) || (b.counts['警告']||0)-(a.counts['警告']||0));
+for (const layer of ranked) {
+  if (!layer.land_checks) continue;
+  el('land').hidden=false;
+  const tr=add(el('landRows'),'tr');
+  add(tr,'td',layer.name);
+  for (const key of ['GT01','GT02','GT03','GT04']) add(tr,'td',fmt(layer.land_checks[key]));
+}
+function drawLayers() {
+  el('layers').replaceChildren();
+  for (const layer of ranked) {
+    if (!layer.name.toLowerCase().includes(el('query').value.trim().toLowerCase())) continue;
+    const tr=add(el('layers'),'tr');
+    const name=add(tr,'td',layer.name);
+    name.title=layer.crs+(layer.extent?' / '+layer.extent.join(', '):'');
+    add(name,'p',layer.field_count+' 个字段 · 入索引 '+fmt(layer.indexed));
+    add(tr,'td',layer.type);
+    add(tr,'td',fmt(layer.features));
+    for (const level of levels) add(tr,'td',fmt(layer.counts[level]),layer.counts[level]?level:'');
+    add(tr,'td',layer.status);
+    add(tr,'td',layer.measure);
+  }
+}
+el('query').oninput=drawLayers;
+drawLayers();
+function preview(item) {
+  const box=add(el('examples'),'article');
+  const canvas=add(box,'canvas');
+  canvas.width=600; canvas.height=306;
+  const brush=canvas.getContext('2d');
+  const coords=item.background.concat(item.shape).flat();
+  const xs=coords.map(pair=>pair[0]), ys=coords.map(pair=>pair[1]);
+  const dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys);
+  const cx=Math.min(...xs)+dx/2, cy=Math.min(...ys)+dy/2;
+  const scale=Math.min(540/(dx||1e-12),250/(dy||1e-12));
+  for (const [group,color,width] of [[item.background,'#829a9b',3],[item.shape,'#cb3541',5]]) {
+    brush.strokeStyle=color;brush.fillStyle=color;brush.lineWidth=width;
+    for (const line of group) {
+      brush.beginPath();
+      for (const [x,y] of line) brush.lineTo(300+(x-cx)*scale,153-(y-cy)*scale);
+      brush.stroke();
+      const [x,y]=line[0];
+      if (line.length===2 || group===item.shape && Math.hypot(line.at(-1)[0]-x,line.at(-1)[1]-y)*scale<6 && line.length<5) {
+        brush.beginPath();brush.arc(300+(x-cx)*scale,153-(y-cy)*scale,8,0,Math.PI*2);brush.fill();
+      }
+    }
+  }
+  const row=item.row;
+  add(box,'b','#'+row[0]+' · '+row[2]+' '+row[3]);
+  add(box,'p',row[4]+(row[5]!==''?' / ID '+row[5]:'')+'  '+row[7]);
+}
+for (const item of data.previews) preview(item);
+el('preview').hidden=!data.previews.length;
+const notes=data.skipped.concat(data.layers.flatMap(l=>l.skipped.map(s=>l.name+' · '+s)));
+el('skipped').textContent='未检项目与适用条件（'+notes.length+'）';
+el('limits').open=data.status!=='完成';
+for (const note of notes) add(el('notes'),'li',note);
+el('versions').textContent='Python '+data.versions.python+'   /   GDAL '+data.versions.gdal+'   /   GEOS '+data.versions.geos;
+</script>
+</body>
+</html>

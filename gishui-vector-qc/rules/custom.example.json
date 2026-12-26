@@ -1,0 +1,17 @@
+{
+  "thresholds": {"angle_deg": 15, "reach_m": 0.2},
+  "layers": {
+    "地块": {
+      "coverage": true, "singlepart": true,
+      "required": ["编号", "类型"], "unique": ["编号"],
+      "domains": {"类型": ["A", "B"]}, "ranges": {"比例": [0, 1]},
+      "fields": {"编号": {"type": "String", "width": 18}},
+      "area_field": "面积"
+    },
+    "道路": {"length_field": "长度", "level_field": "层级"}
+  },
+  "relations": [
+    {"source": "地块", "target": "项目区", "kind": "coverage"},
+    {"source": "采样点", "target": "地块", "kind": "within"}
+  ]
+}
