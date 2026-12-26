@@ -1,13 +1,13 @@
 ---
 name: gishui-find-data
-version: "1.4.0"
+version: "1.4.2"
 display_name: "GIS荟数据"
 display_name_en: "GIShui Find Data"
 description: "GIS荟数据（GIShui Find Data）。用户想找 GIS荟 网盘中的地理、遥感或地图数据，询问 DEM、行政区划、水系、人口、建筑、OSM、卫星影像等数据在哪里下载，或需要对应目录、分享入口与解压提示时使用。按随包快照离线检索。"
 description_zh: "GIS荟整理 5T GIS 数据，覆盖 DEM、影像、人口、区划等 27 大类。说出你要什么，直接出下载方式和路径。"
 description_en: "GIShui's 5 TB GIS data index across 27 categories (DEM, imagery, population, boundaries). Ask what you need to get download links and exact paths."
 metadata:
-  version: "1.4.0"
+  version: "1.4.2"
   author: "GIS荟 (hygnic)"
 ---
 
