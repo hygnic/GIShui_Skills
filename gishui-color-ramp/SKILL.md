@@ -1,6 +1,6 @@
 ---
 name: gishui-color-ramp
-version: "0.2.0"
+version: "0.2.2"
 display_name: "GIS荟地形调色带"
 display_name_en: "GIShui Terrain Color Ramp"
 description: "GIS荟地形调色带（GIShui Terrain Color Ramp）。当用户需要给 DEM 地形数据生成自适应色带、解决换地区套用固定色带发闷或拉出假雪山问题、切换内置 6 套经典地形风格，或按需导出 QGIS（.qml/.txt）、ArcGIS Pro（.lyrx）、ArcMap（映射栅格+.clr / 预着色 RGB GeoTIFF）及专属使用说明时启用。属于 Tier 2（零 GIS 软件依赖内核 + 多软件交付型）。"
@@ -8,7 +8,7 @@ description_zh: "按 DEM 高程分布自适应重排地形色带，内置 6 套�
 description_en: "Adaptive terrain color ramp generator for DEM GeoTIFFs with 6 built-in previewed palettes, zero-download GIS Python reuse, and on-demand exports for QGIS, ArcGIS Pro, and ArcMap."
 metadata:
   author: "GIS荟 (hygnic)"
-  version: "0.2.0"
+  version: "0.2.2"
 ---
 
 # GIS荟地形调色带（`gishui-color-ramp`）
@@ -58,6 +58,7 @@ python -X utf8 scripts/adaptive_colorramp.py --dem "<输入DEM.tif>" --software 
 ```
 
 - `--software` 可选：`all`（默认三软件全出）、`qgis`、`arcgispro`、`arcmap`，支持逗号多选（如 `qgis,arcgispro`）。
+- **QGIS 同级同名 `.qml` 自动输出与覆盖确认**：包含 `qgis` 时，脚本默认会在**原 DEM 同目录**直接输出与原 DEM 完全同名的 `.qml`（同时在输出目录保留备份 `*_QGIS.qml`）。若原 DEM 旁**已存在同名 `.qml`**，非交互模式下脚本不会静默覆盖而是返回 `exists_needs_confirmation` 提醒；**AI 必须先询问用户是否允许覆盖**，同意后再加 `--overwrite-sidecar-qml yes` 覆盖（或加 `--overwrite-sidecar-qml no` 保留旧文件）。
 - **每次运行都会在输出目录自动生成 `使用说明.md`**，内容严格只包含本次所选软件的导入步骤与准确文件名（用户只选 `qgis` 时，就只输出 QGIS 文件与 QGIS 使用说明）。
 
 ### 2. 必须读图自检（视觉闭环）
@@ -78,6 +79,17 @@ python -X utf8 scripts/adaptive_colorramp.py --dem "<输入DEM.tif>" --software 
 python -X utf8 scripts/validate_outputs.py "<输出目录>"
 ```
 
-### 4. 交付与提醒
+### 4. 交付与使用方式提醒（生成成功后必填）
 
-交付时指明对比预览图、本次输出目录内自动生成的 `使用说明.md` 及对应软件入口文件，详见[通用导入参考](references/software-import-guide.md)。
+生成并校验成功后，**必须在回复中直接告知用户本次生成文件的使用方式**（只列本次实际导出的软件，不要把操作藏在 `使用说明.md` 里让用户自己找），明确区分「可直接拖入」与「需配合原 DEM / 同目录配套文件」：
+
+- **QGIS（已自动放同级同名 `.qml` → 直接拖原 DEM 即自动应用）**：
+  - 已在原 DEM 旁边生成同级同名 `<原DEM名>.qml` 时：**直接把原始 DEM `.tif` 拖入 QGIS，样式会自动应用好**（无需再点菜单）；输出目录同时保留备份 `*_QGIS.qml` 与 `*_QGIS_ColorTable.txt`；
+  - 若原 DEM 旁已有同名 `.qml`：**先询问用户是否可以覆盖**；若用户选择不覆盖，告知其先拖入原 DEM，再将输出目录里的 `*_QGIS.qml` **直接拖到图层面板该 DEM 图层上**（或右键属性 → 符号化 → 样式 → 加载样式；单独把 `.qml` 拖进空白画布不会加载 DEM）。
+- **ArcGIS Pro（可直拖 `.lyrx`，移动过原 DEM 则配合原 DEM 导入）**：原 DEM 路径未变动时，可**直接将 `*_ArcGISPro.lyrx` 拖入地图**；若移动/重命名了原 DEM 或换电脑使用，先把**原始 DEM `.tif`** 拖进地图，再在 **栅格图层 → 符号系统 → 导入符号系统** 中选择旁边的 `*_ArcGISPro.lyrx`。
+- **ArcMap 10.x（可直接拖入，注意保留旁边配套文件）**：
+  - `*_ArcMap_Precolored_RGB.tif`：**直接拖入**即可作为彩色地形底图（去黑边勾选显示背景值 `0,0,0` 为无颜色）；
+  - `*_ArcMap_Mapped8bit.tif`：**直接拖入**即可自动着色，但**必须把旁边同名的 `*_ArcMap_Mapped8bit.clr` 留在同一文件夹内**（勿单独移动 `.tif`，否则丢失配色）；
+  - 二者仅作视觉底图，查海拔/提等高线/算坡度请使用原 DEM。
+
+同时附带本次对比预览图路径、同目录自动生成的 `使用说明.md`，并提示叠一层山体阴影可还原预览图立体感。详见[通用导入参考](references/software-import-guide.md)。

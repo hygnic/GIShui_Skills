@@ -262,6 +262,10 @@ def validate_run_dir(run_dir: Path) -> Tuple[bool, List[str]]:
     if "qgis" in selected:
         all_errs.extend(check_qml(_resolve_out(run_dir, outs["qgis_qml"])))
         all_errs.extend(check_qgis_txt(_resolve_out(run_dir, outs["qgis_txt"])))
+        if "qgis_sidecar_qml" in outs:
+            sc_p = Path(outs["qgis_sidecar_qml"])
+            if sc_p.exists():
+                all_errs.extend(check_qml(sc_p))
     if "arcgispro" in selected:
         all_errs.extend(check_lyrx(_resolve_out(run_dir, outs["arcgis_pro_lyrx"])))
     if "arcmap" in selected:

@@ -965,6 +965,8 @@ def export_usage_guide(
     selected_softwares: Sequence[str],
     outputs: Dict[str, str],
     export_max_size: int,
+    qgis_sidecar_status: str = "not_applicable",
+    qgis_sidecar_target: Optional[str] = None,
 ) -> None:
     """在本次输出目录内自动生成专属使用说明（仅含本次所选软件步骤与准确文件名）。"""
     sw_labels = {"qgis": "QGIS", "arcgispro": "ArcGIS Pro", "arcmap": "ArcMap 10.x"}
@@ -995,18 +997,35 @@ def export_usage_guide(
     if "qgis" in selected_softwares:
         qml_name = Path(outputs["qgis_qml"]).name
         txt_name = Path(outputs["qgis_txt"]).name
+        sidecar_name = Path(qgis_sidecar_target).name if qgis_sidecar_target else f"{name}.qml"
+        if qgis_sidecar_status in ("created", "overwritten") and "qgis_sidecar_qml" in outputs:
+            sidecar_block = [
+                "### 方式 A（最省事，推荐）：直接拖入原始 DEM 自动生效",
+                f"1. 已在**原始 DEM 同目录**自动生成完全同名的 `{sidecar_name}`（`{outputs['qgis_sidecar_qml']}`）。",
+                "2. **直接把原始 DEM `.tif` 拖入 QGIS**，软件会自动读取旁边同名 `.qml` 并立即应用色带，无需任何额外点击。",
+            ]
+        elif qgis_sidecar_status in ("exists_needs_confirmation", "skipped_existing"):
+            sidecar_block = [
+                "### 方式 A（需确认是否覆盖原目录同名 `.qml`）",
+                f"1. 检测到原始 DEM 同目录已存在同名 `{sidecar_name}`，本次**未自动覆盖**。",
+                f"2. 如同意覆盖，可加 `--overwrite-sidecar-qml yes` 重跑（或将本目录 `{qml_name}` 复制到原 DEM 旁改名为 `{sidecar_name}` 覆盖），之后拖入原 DEM 即自动应用。",
+            ]
+        else:
+            sidecar_block = [
+                "### 方式 A：放到原 DEM 同级同名自动生效",
+                f"1. 将本目录 `{qml_name}` 复制到原始 DEM 同目录并改名为与 DEM 完全同名的 `{sidecar_name}`，之后拖入原 DEM 即自动应用。",
+            ]
         lines.extend(
             [
                 "",
-                "## QGIS 导入步骤（推荐 `.qml`）",
+                "## QGIS 导入步骤",
                 "",
-                "### 方式 A：加载 `.qml` 样式（一步到位，100% 还原）",
-                "1. 将**原始 DEM `.tif`** 拖入 QGIS 图层面板。",
-                "2. 右键该 DEM 图层 → **属性（Properties）** → **符号化（Symbology）**。",
-                f"3. 点击左下角 **样式（Style）** → **加载样式（Load Style...）** → 选择本目录的 `{qml_name}` → 点击 **应用 / 确定**。",
+                *sidecar_block,
                 "",
-                "### 方式 B：导入 `.txt` 颜色表",
-                f"1. 在符号化中将渲染类型设为 **单波段伪彩色（Singleband pseudocolor）**，点击右侧文件夹图标导入 `{txt_name}`。",
+                "### 方式 B：手动加载输出目录备份样式（不改原目录）",
+                "1. 先将**原始 DEM `.tif`** 拖入 QGIS 图层面板（注意：单独把 `.qml` 拖进空白画布不会加载 DEM）。",
+                f"2. 直接把本目录的 `{qml_name}` **拖到图层面板里的该 DEM 图层上**（或右键 DEM 图层 → **属性 → 符号化 → 样式 → 加载样式** 选择 `{qml_name}`）。",
+                f"3. 如需按颜色表导入：在符号化中将渲染类型设为 **单波段伪彩色（Singleband pseudocolor）**，点击右侧文件夹图标导入 `{txt_name}`。",
                 "",
                 "- **叠加山影**：右键原始 DEM 复制一层 → 渲染类型设为 **山体阴影（Hillshade，勾选多方向）** → 混合模式选 **正片叠底（Multiply）**。",
             ]
@@ -1019,10 +1038,13 @@ def export_usage_guide(
                 "",
                 "## ArcGIS Pro 导入步骤（`.lyrx`）",
                 "",
-                "1. 将**原始 DEM `.tif`** 加载到 ArcGIS Pro 地图中并选中该图层。",
+                "### 方式 A（最快捷）：直接拖入 `.lyrx`",
+                f"1. 只要**原始 DEM `.tif`** 未移动或改名，可直接将 `{lyrx_name}` **拖入 ArcGIS Pro 地图**，自动挂接原 DEM 并生效。",
+                "",
+                "### 方式 B（移动过原 DEM 或跨电脑推荐，永不断链）：配合原 DEM 导入符号系统",
+                "1. 先将**原始 DEM `.tif`** 拖入 ArcGIS Pro 地图并选中该图层。",
                 "2. 顶部菜单切换到 **栅格图层（Raster Layer）** → **符号系统（Symbology）** 右侧菜单 → **导入符号系统（Import Symbology）**（或工具 `Apply Symbology From Layer`）。",
-                f"3. 在 **符号系统图层** 中选择本目录的 `{lyrx_name}` 并运行，不等距色带与自定义拉伸范围将直接生效。",
-                "   - *避坑提示*：推荐使用「导入符号系统」而非直接拖拽 `.lyrx`，移动或重命名原 DEM 后也不会出现红色感叹号断链。",
+                f"3. 在 **符号系统图层** 中选择旁边的 `{lyrx_name}` 并运行，不等距色带与自定义拉伸范围直接生效。",
                 "",
                 "- **叠加山影**：用 **影像 → 栅格函数 → 山体阴影（Hillshade）** 对原始 DEM 生成山影放上方，在 **栅格图层 → 图层混合** 中设为 **正片叠底（Multiply）**。",
             ]
@@ -1348,6 +1370,8 @@ def run_pipeline(
     gamma: Optional[float] = None,
     disable_gamut_clip: bool = False,
     band: Optional[int] = None,
+    write_qgis_sidecar: bool = True,
+    overwrite_sidecar_qml: str = "ask",
 ) -> dict:
     dem_path = dem_path.resolve()
     palette_path = resolve_palette_path(palette_arg)
@@ -1465,6 +1489,8 @@ def run_pipeline(
     export_stops_csv(csv_path, stops)
     outputs["stops_csv"] = str(csv_path)
 
+    qgis_sidecar_status = "not_applicable"
+    qgis_sidecar_target: Optional[str] = None
     if "qgis" in selected_softwares:
         qml_path = out_dir / f"{stem}_QGIS.qml"
         qgis_txt_path = out_dir / f"{stem}_QGIS_ColorTable.txt"
@@ -1472,6 +1498,40 @@ def run_pipeline(
         export_qgis_txt(qgis_txt_path, stops, f"{stem}_自适应_{pal_short}")
         outputs["qgis_qml"] = str(qml_path)
         outputs["qgis_txt"] = str(qgis_txt_path)
+
+        if write_qgis_sidecar:
+            sidecar_qml = dem_path.with_suffix(".qml")
+            qgis_sidecar_target = str(sidecar_qml)
+            if not sidecar_qml.exists():
+                export_qgis_qml(sidecar_qml, stops, f"{stem}_自适应_{pal_short}")
+                outputs["qgis_sidecar_qml"] = str(sidecar_qml)
+                qgis_sidecar_status = "created"
+            elif overwrite_sidecar_qml == "yes":
+                export_qgis_qml(sidecar_qml, stops, f"{stem}_自适应_{pal_short}")
+                outputs["qgis_sidecar_qml"] = str(sidecar_qml)
+                qgis_sidecar_status = "overwritten"
+            elif overwrite_sidecar_qml == "no":
+                qgis_sidecar_status = "skipped_existing"
+            else:
+                if sys.stdin is not None and sys.stdin.isatty():
+                    try:
+                        ans = input(f"[提示] 原 DEM 同目录已存在同名样式文件 {sidecar_qml}，是否覆盖？[y/N]: ").strip().lower()
+                    except EOFError:
+                        ans = ""
+                    if ans in ("y", "yes"):
+                        export_qgis_qml(sidecar_qml, stops, f"{stem}_自适应_{pal_short}")
+                        outputs["qgis_sidecar_qml"] = str(sidecar_qml)
+                        qgis_sidecar_status = "overwritten"
+                    else:
+                        qgis_sidecar_status = "skipped_existing"
+                else:
+                    qgis_sidecar_status = "exists_needs_confirmation"
+                    warnings.append(
+                        f"原 DEM 同目录已存在同名样式文件 {sidecar_qml}，本次未覆盖；"
+                        "请询问用户是否允许覆盖，确认后可加 --overwrite-sidecar-qml yes 重跑或覆盖该文件。"
+                    )
+        else:
+            qgis_sidecar_status = "disabled"
 
     if "arcgispro" in selected_softwares:
         lyrx_path = out_dir / f"{stem}_ArcGISPro.lyrx"
@@ -1495,7 +1555,17 @@ def run_pipeline(
     outputs["legend_png"] = str(legend_png)
 
     usage_md = out_dir / "使用说明.md"
-    export_usage_guide(usage_md, name, profile, palette.name, selected_softwares, outputs, export_max_size)
+    export_usage_guide(
+        usage_md,
+        name,
+        profile,
+        palette.name,
+        selected_softwares,
+        outputs,
+        export_max_size,
+        qgis_sidecar_status=qgis_sidecar_status,
+        qgis_sidecar_target=qgis_sidecar_target,
+    )
     outputs["usage_guide_md"] = str(usage_md)
 
     report = {
@@ -1503,6 +1573,8 @@ def run_pipeline(
         "name": name,
         "raster_backend": meta_prev["backend"],
         "selected_softwares": selected_softwares,
+        "qgis_sidecar_status": qgis_sidecar_status,
+        "qgis_sidecar_target": qgis_sidecar_target,
         "palette_id": palette.id,
         "palette_name": palette.name,
         "warnings": warnings,
@@ -1548,6 +1620,13 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     p.add_argument("--alpha", type=float, default=None, help="低地/主体展开强度 [0..1]（越大越按面积拉层次，默认按地貌自动 0.46–0.68）")
     p.add_argument("--gamma", type=float, default=None, help="亮暗重心微调 [0.3..3.0]（>1 压低雪线防高原泛白，<1 提亮展开低地）")
     p.add_argument("--no-gamut-clip", action="store_true", help="关闭地貌高差封顶（把整条色带从头到尾铺满当前栅格）")
+    p.add_argument(
+        "--overwrite-sidecar-qml",
+        choices=("ask", "yes", "no"),
+        default="ask",
+        help="原 DEM 同目录已存在同名 .qml 时的策略：ask（默认询问/非交互不覆盖提醒确认）、yes（直接覆盖）、no（跳过保留旧文件）",
+    )
+    p.add_argument("--no-qgis-sidecar", action="store_true", help="不在原 DEM 同目录输出同名 .qml（仅在输出目录保留 *_QGIS.qml）")
     return p.parse_args(argv)
 
 
@@ -1583,6 +1662,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             gamma=args.gamma,
             disable_gamut_clip=args.no_gamut_clip,
             band=args.band,
+            write_qgis_sidecar=not args.no_qgis_sidecar,
+            overwrite_sidecar_qml=args.overwrite_sidecar_qml,
         )
     except Exception as exc:
         print(f"[ERROR] 执行失败：{exc}", file=sys.stderr)
@@ -1599,11 +1680,33 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(f"  • 先看对比图: {Path(outs['comparison_png']).name}")
     print(f"  • 专属使用说明: {Path(outs['usage_guide_md']).name}")
     if "qgis_qml" in outs:
-        print(f"  • QGIS 导入: {Path(outs['qgis_qml']).name}（或 {Path(outs['qgis_txt']).name}）")
+        sc_status = report.get("qgis_sidecar_status", "not_applicable")
+        sc_target = report.get("qgis_sidecar_target")
+        if sc_status in ("created", "overwritten") and "qgis_sidecar_qml" in outs:
+            print(
+                f"  • QGIS 使用方式: 已在原 DEM 旁生成同级同名 {Path(outs['qgis_sidecar_qml']).name}，"
+                f"直接把原 DEM 拖入 QGIS 即可自动应用样式！（输出目录同时保留备份 {Path(outs['qgis_qml']).name}）"
+            )
+        elif sc_status == "exists_needs_confirmation":
+            print(
+                f"  • QGIS [需确认覆盖]: 原 DEM 旁已存在同名 {sc_target}，本次未覆盖！"
+                f"请询问用户是否覆盖；若不覆盖，可拖入原 DEM 后将 {Path(outs['qgis_qml']).name} 拖到该图层上加载"
+            )
+        else:
+            print(
+                f"  • QGIS 使用方式: 拖入原 DEM 后，将 {Path(outs['qgis_qml']).name} 拖到图层面板该图层上"
+                f"（或复制到原 DEM 旁改同名即可拖原 DEM 自动生效；不可单独拖 .qml 进空白画布）"
+            )
     if "arcgis_pro_lyrx" in outs:
-        print(f"  • ArcGIS Pro: {Path(outs['arcgis_pro_lyrx']).name}")
+        print(
+            f"  • ArcGIS Pro 使用方式: 原 DEM 未移动可直接拖入 {Path(outs['arcgis_pro_lyrx']).name}；"
+            f"若移动过原 DEM，先拖入原 DEM 再用「导入符号系统」加载它"
+        )
     if "arcmap_mapped_tif" in outs:
-        print(f"  • ArcMap 显示: {Path(outs['arcmap_mapped_tif']).name} + 同名 .clr（或底图 {Path(outs['arcmap_precolored_rgb_tif']).name}）")
+        print(
+            f"  • ArcMap 使用方式: 直接拖入 {Path(outs['arcmap_precolored_rgb_tif']).name} 即可显示真彩底图；"
+            f"或保持 {Path(outs['arcmap_mapped_tif']).name} 与旁边同名 .clr 在同目录后直接拖入"
+        )
     for w in report.get("warnings", []):
         print(f"  [WARN] {w}")
     return 0

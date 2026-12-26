@@ -61,11 +61,11 @@ python -X utf8 scripts/adaptive_colorramp.py --dem "你的地形DEM.tif" --softw
 python -X utf8 scripts/validate_outputs.py "<输出目录>"
 ```
 
-## 输出说明
+## 输出与使用方式
 
-每次运行都会在输出目录内自动生成一份与本次所选软件严格匹配的 **`使用说明.md`**，连同对比预览图、色带图例卡与软件文件一并交付：
-- **QGIS**（`--software qgis`）：`*_QGIS.qml`、`*_QGIS_ColorTable.txt`
-- **ArcGIS Pro**（`--software arcgispro`）：`*_ArcGISPro.lyrx`
-- **ArcMap 10.x**（`--software arcmap`）：`*_ArcMap_Mapped8bit.tif` + 同名 `.clr`、`*_ArcMap_Precolored_RGB.tif`
+每次运行都会在输出目录内自动生成一份与本次所选软件严格匹配的 **`使用说明.md`**，并在运行结束与 AI 回复中直接提醒每个文件的使用方式：
+- **QGIS**（`--software qgis`，自动输出同级同名 `.qml`）：默认在**原 DEM 同目录**生成完全同名的 `<原DEM名>.qml`（已有同名文件会询问是否覆盖），**直接把原 DEM 拖入 QGIS 即可自动应用样式**；输出目录同时保留备份 `*_QGIS.qml`（可拖到图层面板该图层上加载）与 `*_QGIS_ColorTable.txt`。
+- **ArcGIS Pro**（`--software arcgispro`，可直拖或配合原 DEM）：原 DEM 未移动时可直接拖入 `*_ArcGISPro.lyrx`；移动过原 DEM 则先拖原 DEM 再「导入符号系统」选择 `.lyrx`。
+- **ArcMap 10.x**（`--software arcmap`，可直接拖入）：直接拖入 `*_ArcMap_Precolored_RGB.tif` 即可显示彩色底图；或保持 `*_ArcMap_Mapped8bit.tif` 与旁边同名 `.clr` 在同目录后直接拖入自动着色。
 
 完整三软件通用参考见 [references/software-import-guide.md](references/software-import-guide.md)。
